@@ -1,7 +1,9 @@
 // 1. SALON SETTINGS
 const SHOP_NAME = "THE NEXT LOOK - Professional Family Salon";
 const SHOP_WHATSAPP = "918451003022";
-const GOOGLE_MAPS_REVIEW_URL = "https://google.com";
+const GOOGLE_MAPS_REVIEW_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("THE NEXT LOOK Professional Family Salon, Raut Chowk, Badlapur East");
 
 // 2. SIMPLE DEMO MENU ITEMS
 const menuItems = [
@@ -75,7 +77,8 @@ function sendWhatsAppOrder() {
     if (cart[item.id] > 0) message += `• ${item.name} x ${cart[item.id]} = ₹${item.price * cart[item.id]}\n`;
   });
   message += `\n*Total: ₹${total}*\n*Name:* ${name}\n*Preferred Time:* ${time}`;
-  window.open(`https://wa.me{SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
+  const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, "_blank");
 }
 
 function sendBookingWhatsApp() {
@@ -98,7 +101,8 @@ function sendBookingWhatsApp() {
   message += `*Service:* ${service}\n`;
   message += `*Special Note:* ${note}`;
 
-  window.open(`https://wa.me{SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
+  const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, "_blank");
 }
 
 function renderReviews() {
@@ -127,7 +131,8 @@ function setupPage() {
   const currentUrl = window.location.href;
   document.getElementById("live-url-text").innerText = currentUrl;
   document.getElementById("qr-image").src =
-    `https://qrserver.com{encodeURIComponent(currentUrl)}`;
+    "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
+    encodeURIComponent(currentUrl);
 }
 
 renderMenu();
