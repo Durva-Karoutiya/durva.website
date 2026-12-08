@@ -1,0 +1,135 @@
+// 1. SALON SETTINGS
+const SHOP_NAME = "THE NEXT LOOK - Professional Family Salon";
+const SHOP_WHATSAPP = "918451003022";
+const GOOGLE_MAPS_REVIEW_URL = "https://google.com";
+
+// 2. SIMPLE DEMO MENU ITEMS
+const menuItems = [
+  { id: 1, name: "Hair Cut (Men)", desc: "Professional styling & wash", price: 250 },
+  { id: 2, name: "Hair Cut (Girl / Women)", desc: "Basic 'U', 'V', or Straight-Cut", price: 300 },
+  { id: 3, name: "Styling Beard", desc: "Precision beard trim & shape", price: 150 },
+  { id: 4, name: "Eye Brow Threading", desc: "Clean shaping & finish", price: 50 },
+  { id: 5, name: "Hair Spa (L'Oreal - Men)", desc: "Deep nourishing hair spa", price: 500 },
+  { id: 6, name: "Glossy Blow Dry (Upto Neck)", desc: "Smooth & shiny salon finish", price: 250 },
+  { id: 7, name: "D-Tan Clean-Up (Special For Men)", desc: "Instant tan removal & glow", price: 600 },
+  { id: 8, name: "Fruit Facial", desc: "Refreshing natural fruit glow", price: 800 },
+  { id: 9, name: "Express Manicure & Pedicure Combo", desc: "Complete hand & feet care", price: 600 },
+  { id: 10, name: "Head / Foot Reflexology", desc: "Relaxing pressure-point massage", price: 500 },
+  { id: 11, name: "Keratin Treatment (Upto Neck)", desc: "Frizz-free smooth hair treatment", price: 2500 }
+];
+
+// 3. SAMPLE REVIEWS
+const reviews = [
+  { name: "Sneha P.", rating: "⭐⭐⭐⭐⭐", text: "Best family salon in Badlapur! Very clean and professional staff." },
+  { name: "Rahul K.", rating: "⭐⭐⭐⭐⭐", text: "Great haircut, beard styling, and super fast WhatsApp booking!" }
+];
+
+const cart = {};
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+  document.getElementById("checkout-bar").style.display = (tabId === "menu") ? "flex" : "none";
+}
+
+function renderMenu() {
+  document.getElementById("menu-list").innerHTML = menuItems.map(item => `
+    <div class="card">
+      <div class="item-info">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <span class="price">₹${item.price}</span>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="updateQty(${item.id}, -1)">-</button>
+        <span class="qty" id="qty-${item.id}">0</span>
+        <button class="btn" onclick="updateQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateQty(id, change) {
+  cart[id] = Math.max(0, (cart[id] || 0) + change);
+  document.getElementById(`qty-${id}`).innerText = cart[id];
+  calculateTotal();
+}
+
+function calculateTotal() {
+  let total = 0;
+  menuItems.forEach(item => total += (cart[item.id] || 0) * item.price);
+  document.getElementById("total-price").innerText = total;
+  return total;
+}
+
+function sendWhatsAppOrder() {
+  const total = calculateTotal();
+  if (total === 0) return alert("Please add at least one service!");
+  const name = document.getElementById("cust-name").value.trim() || "Customer";
+  const time = document.getElementById("cust-time").value.trim() || "Today";
+
+  let message = `*✂️ New Booking - ${SHOP_NAME}*\n\n`;
+  menuItems.forEach(item => {
+    if (cart[item.id] > 0) message += `• ${item.name} x ${cart[item.id]} = ₹${item.price * cart[item.id]}\n`;
+  });
+  message += `\n*Total: ₹${total}*\n*Name:* ${name}\n*Preferred Time:* ${time}`;
+  window.open(`https://wa.me{SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
+}
+
+function sendBookingWhatsApp() {
+  const name = document.getElementById("book-name").value.trim();
+  const phone = document.getElementById("book-phone").value.trim();
+  const date = document.getElementById("book-date").value;
+  const time = document.getElementById("book-time").value;
+  const service = document.getElementById("book-service").value;
+  const note = document.getElementById("book-note").value.trim() || "None";
+
+  if (!name || !phone || !date) {
+    return alert("Please enter your Name, Mobile Number, and Date to book!");
+  }
+
+  let message = `*📅 New Slot Booking - ${SHOP_NAME}*\n\n`;
+  message += `*Name:* ${name}\n`;
+  message += `*Mobile:* ${phone}\n`;
+  message += `*Date:* ${date}\n`;
+  message += `*Time:* ${time}\n`;
+  message += `*Service:* ${service}\n`;
+  message += `*Special Note:* ${note}`;
+
+  window.open(`https://wa.me{SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
+}
+
+function renderReviews() {
+  document.getElementById("reviews-list").innerHTML = reviews.map(r => `
+    <div class="review-item">
+      <strong>${r.name}</strong> <span class="stars">${r.rating}</span>
+      <p class="review-text">${r.text}</p>
+    </div>
+  `).join("");
+}
+
+function addReview() {
+  const name = document.getElementById("rev-name").value.trim();
+  const rating = document.getElementById("rev-rating").value;
+  const text = document.getElementById("rev-text").value.trim();
+  if (!name || !text) return alert("Please enter your name and review!");
+  reviews.unshift({ name, rating, text });
+  document.getElementById("rev-name").value = "";
+  document.getElementById("rev-text").value = "";
+  renderReviews();
+}
+
+function setupPage() {
+  document.getElementById("google-review-link").href = GOOGLE_MAPS_REVIEW_URL;
+  document.getElementById("book-date").valueAsDate = new Date();
+  const currentUrl = window.location.href;
+  document.getElementById("live-url-text").innerText = currentUrl;
+  document.getElementById("qr-image").src =
+    `https://qrserver.com{encodeURIComponent(currentUrl)}`;
+}
+
+renderMenu();
+renderReviews();
+setupPage();

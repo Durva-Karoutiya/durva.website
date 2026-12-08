@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE NEXT LOOK - Professional Family Salon | Badlapur</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="badge">✨ The Biggest Salon in Badlapur ✨</div>
+    <h1>✂️ THE NEXT LOOK</h1>
+    <p>Professional Family Salon • Hair | Beauty | Spa | Make-up | Nail Arts</p>
+    <p class="addr">📍 Shop No. 06, Nav Rushikesh Apt., Raut Chowk, Near More Mangal Karyalay, Badlapur (E)</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('menu', this)">📋 Menu</button>
+      <button class="tab-btn" onclick="switchTab('booking', this)">📅 Book Slot</button>
+      <button class="tab-btn" onclick="switchTab('reviews', this)">⭐ Reviews</button>
+      <button class="tab-btn" onclick="switchTab('qr', this)">📱 QR Code</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- TAB 1: SIMPLE MENU (Just like the first demo) -->
+    <div id="menu" class="section active">
+      <div id="menu-list"></div>
+
+      <div class="box">
+        <strong>Your Booking Details</strong>
+        <input type="text" id="cust-name" placeholder="Your Full Name" />
+        <input type="text" id="cust-time" placeholder="Preferred Date & Time (e.g., Today 5 PM)" />
+      </div>
+    </div>
+
+    <!-- TAB 2: ONLINE APPOINTMENT BOOKING -->
+    <div id="booking" class="section">
+      <div class="box">
+        <strong>📅 Book Salon Appointment</strong>
+        <p class="sub-text">Reserve your slot in advance and get instant confirmation on WhatsApp.</p>
+
+        <label>Your Full Name *</label>
+        <input type="text" id="book-name" placeholder="Enter your name" />
+
+        <label>Your Mobile Number *</label>
+        <input type="tel" id="book-phone" placeholder="e.g., 9876543210" />
+
+        <label>Select Date *</label>
+        <input type="date" id="book-date" />
+
+        <label>Preferred Time Slot *</label>
+        <select id="book-time">
+          <option value="10:30 AM">10:30 AM</option>
+          <option value="12:00 PM">12:00 PM</option>
+          <option value="02:00 PM">02:00 PM</option>
+          <option value="04:00 PM">04:00 PM</option>
+          <option value="06:00 PM">06:00 PM</option>
+          <option value="08:00 PM">08:00 PM</option>
+        </select>
+
+        <label>Service Type</label>
+        <select id="book-service">
+          <option value="Haircut & Styling">Haircut & Styling</option>
+          <option value="Keratin / Hair Spa">Keratin / Hair Spa</option>
+          <option value="Facial / Clean-Up / D-Tan">Facial / Clean-Up / D-Tan</option>
+          <option value="Threading & Waxing">Threading & Waxing</option>
+          <option value="Manicure / Pedicure / Nail Art">Manicure / Pedicure / Nail Art</option>
+          <option value="Bridal / Party Make-up">Bridal / Party Make-up</option>
+        </select>
+
+        <label>Special Request (Optional)</label>
+        <input type="text" id="book-note" placeholder="Any special request" />
+
+        <button class="primary-btn whatsapp-bg" onclick="sendBookingWhatsApp()">
+          ✅ Confirm Booking on WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 3: REVIEWS -->
+    <div id="reviews" class="section">
+      <div class="box">
+        <strong>Loved your look? Rate us on Google!</strong>
+        <p class="sub-text">Your 5-star review helps Badlapur's biggest family salon grow.</p>
+        <a id="google-review-link" href="#" target="_blank" class="google-btn">
+          ⭐ Post Review on Google Maps
+        </a>
+        <a href="https://instagram.com" target="_blank" class="insta-btn">
+          📸 Follow @_the_next_look on Instagram
+        </a>
+      </div>
+
+      <div class="box">
+        <strong>Write a Quick Salon Review</strong>
+        <input type="text" id="rev-name" placeholder="Your Name" />
+        <select id="rev-rating">
+          <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5/5 - Amazing)</option>
+          <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4/5 - Very Good)</option>
+          <option value="⭐⭐⭐">⭐⭐⭐ (3/5 - Good)</option>
+        </select>
+        <textarea id="rev-text" rows="2" placeholder="What did you like most?"></textarea>
+        <button class="primary-btn" onclick="addReview()">Submit Review</button>
+      </div>
+
+      <div class="box">
+        <strong>Recent Customer Reviews</strong>
+        <div id="reviews-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: QR CODE -->
+    <div id="qr" class="section">
+      <div class="box qr-box">
+        <strong>Scan with Google Lens or Camera</strong>
+        <p class="sub-text">Print this QR code and stick it on the salon mirror or reception desk.</p>
+        <img id="qr-image" src="" alt="Salon QR Code" width="220" height="220" />
+        <p style="font-size: 13px; font-weight: 700;">📍 Raut Chowk, Badlapur (E) • 📞 8451 0030 22</p>
+        <p id="live-url-text" class="url-display"></p>
+        <button class="primary-btn" onclick="window.print()">🖨️ Print Mirror QR Stand</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="checkout-bar" id="checkout-bar">
+    <div>
+      <div class="bill-label">Estimated Total</div>
+      <div class="bill-amount">₹<span id="total-price">0</span></div>
+    </div>
+    <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">Book on WhatsApp</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #1f2937;
+  padding-bottom: 90px;
+}
+
+header {
+  background: #111827;
+  color: #fde047;
+  padding: 20px 12px 14px;
+  text-align: center;
+  border-bottom: 3px solid #eab308;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(234, 179, 8, 0.2);
+  border: 1px solid #eab308;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+header h1 {
+  margin: 2px 0 4px;
+  font-size: 24px;
+}
+
+header p {
+  margin: 3px 0;
+  font-size: 13px;
+  color: #f3f4f6;
+}
+
+header .addr {
+  font-size: 11px;
+  color: #d1d5db;
+  margin-bottom: 12px;
+}
+
+/* Navigation Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #eab308;
+  color: #111827;
+}
+
+.container {
+  max-width: 600px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* Menu Cards (Clean Demo Style) */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.item-info h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #111827;
+}
+
+.item-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.price {
+  font-weight: 700;
+  color: #b45309;
+  margin-top: 6px;
+  display: block;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  background: #111827;
+  color: #fde047;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qty {
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Form & Box Styles */
+.box {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.sub-text {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 8px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+  color: #374151;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.primary-btn {
+  width: 100%;
+  background: #111827;
+  color: #fde047;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.whatsapp-bg {
+  background: #25D366;
+  color: white;
+}
+
+.google-btn, .insta-btn {
+  display: block;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.google-btn { background: #2563eb; }
+.insta-btn { background: #e1306c; }
+
+/* Reviews & QR */
+.review-item {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 0;
+}
+
+.review-item:last-child { border-bottom: none; }
+.review-text { margin: 4px 0 0; font-size: 14px; color: #374151; }
+.stars { color: #f59e0b; font-weight: bold; }
+
+.qr-box { text-align: center; }
+.qr-box img { margin: 14px auto; border: 8px solid #f3f4f6; border-radius: 12px; }
+.url-display { font-size: 12px; color: #b45309; word-break: break-all; }
+
+/* Bottom Checkout Bar */
+.checkout-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #111827;
+  color: white;
+  padding: 12px 16px;
+  border-top: 2px solid #eab308;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bill-label { font-size: 12px; color: #d1d5db; }
+.bill-amount { font-size: 20px; font-weight: 800; color: #fde047; }
+
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
