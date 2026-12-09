@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE NEXT LOOK - Professional Family Salon | Badlapur</title>
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 
@@ -34,15 +34,69 @@
       </div>
     </div>
 
-    <!-- TAB 2: BOOKING (stateless - opens the shared details modal) -->
+    <!-- TAB 2: BOOKING (shared form starts here, empty on every open) -->
     <div id="booking" class="section">
       <div class="box booking-box">
         <strong>📅 Book Salon Appointment</strong>
-        <p class="sub-text">Pick your services from the Menu tab, then confirm your details in one place.</p>
+        <p class="sub-text">Pick your services from the Menu tab, then fill your details below — fields reset every time you open this tab.</p>
 
-        <div class="booking-summary" id="booking-summary"></div>
+        <div id="booking-form-slot">
+          <div id="appt-form" class="appt-form">
+      <div class="appt-grid">
+        <div class="appt-field">
+          <label for="appt-name">Name <span class="appt-req">*</span></label>
+          <input type="text" id="appt-name" placeholder="Your full name" />
+        </div>
+        <div class="appt-field">
+          <label for="appt-phone">Contact <span class="appt-req">*</span></label>
+          <input type="tel" id="appt-phone" placeholder="10-digit mobile number" />
+        </div>
+        <div class="appt-field">
+          <label for="appt-gender">Gender <span class="appt-req">*</span></label>
+          <select id="appt-gender">
+            <option value="">Select</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="appt-field">
+          <label for="appt-date">Preferred Date <span class="appt-req">*</span></label>
+          <input type="date" id="appt-date" />
+        </div>
+        <div class="appt-field appt-field-full">
+          <label for="appt-time">Preferred Time <span class="appt-req">*</span></label>
+          <select id="appt-time">
+            <option value="">Select time slot</option>
+            <option value="10:30 AM">10:30 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+            <option value="06:00 PM">06:00 PM</option>
+            <option value="08:00 PM">08:00 PM</option>
+          </select>
+        </div>
 
-        <button type="button" class="primary-btn booking-cta" onclick="openApptModal()">📋 Open Booking Form</button>
+        <div class="appt-field appt-field-full">
+          <label>Selected Services</label>
+          <div id="appt-services" class="appt-services"></div>
+          <div class="appt-services-foot">
+            <span class="appt-total-label">Total: <strong>₹<span id="appt-total">0</span></strong></span>
+            <button type="button" class="appt-add-service" id="appt-add-service" onclick="handleAddApptService()">+ Add Service</button>
+          </div>
+        </div>
+
+        <div class="appt-field appt-field-full">
+          <div class="appt-status">
+            <span class="appt-status-label">Payment Status</span>
+            <strong class="appt-status-value" id="appt-payment-status">COD</strong>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="whatsapp-btn appt-wa-btn" onclick="sendWhatsAppOrder()">Book on WhatsApp</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -122,7 +176,7 @@
     </button>
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 
 <!-- QR Code payment popup (opened from Pay Now > QR Code) -->
 <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true" onclick="handleQrModalBackdropClick(event)">
@@ -143,59 +197,7 @@
     <h2 id="appt-modal-title" class="appt-title">Let's not wait for the 'Perfect Look'</h2>
     <p class="appt-sub">Book An Appointment Now!</p>
 
-    <div class="appt-grid">
-      <div class="appt-field">
-        <label for="appt-name">Name <span class="appt-req">*</span></label>
-        <input type="text" id="appt-name" placeholder="Your full name" />
-      </div>
-      <div class="appt-field">
-        <label for="appt-phone">Contact <span class="appt-req">*</span></label>
-        <input type="tel" id="appt-phone" placeholder="10-digit mobile number" />
-      </div>
-      <div class="appt-field">
-        <label for="appt-gender">Gender <span class="appt-req">*</span></label>
-        <select id="appt-gender">
-          <option value="">Select</option>
-          <option value="Female">Female</option>
-          <option value="Male">Male</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="appt-field">
-        <label for="appt-date">Preferred Date <span class="appt-req">*</span></label>
-        <input type="date" id="appt-date" />
-      </div>
-      <div class="appt-field appt-field-full">
-        <label for="appt-time">Preferred Time <span class="appt-req">*</span></label>
-        <select id="appt-time">
-          <option value="">Select time slot</option>
-          <option value="10:30 AM">10:30 AM</option>
-          <option value="12:00 PM">12:00 PM</option>
-          <option value="02:00 PM">02:00 PM</option>
-          <option value="04:00 PM">04:00 PM</option>
-          <option value="06:00 PM">06:00 PM</option>
-          <option value="08:00 PM">08:00 PM</option>
-        </select>
-      </div>
-
-      <div class="appt-field appt-field-full">
-        <label>Selected Services</label>
-        <div id="appt-services" class="appt-services"></div>
-        <div class="appt-services-foot">
-          <span class="appt-total-label">Total: <strong>₹<span id="appt-total">0</span></strong></span>
-          <button type="button" class="appt-add-service" id="appt-add-service" onclick="handleAddApptService()">+ Add Service</button>
-        </div>
-      </div>
-
-      <div class="appt-field appt-field-full">
-        <div class="appt-status">
-          <span class="appt-status-label">Payment Status</span>
-          <strong class="appt-status-value" id="appt-payment-status">COD</strong>
-        </div>
-      </div>
-    </div>
-
-    <button type="button" class="whatsapp-btn appt-wa-btn" onclick="sendWhatsAppOrder()">Book on WhatsApp</button>
+    <div id="appt-form-slot"></div>
   </div>
 </div>
 

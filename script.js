@@ -35,32 +35,41 @@ function switchTab(tabId, btn) {
   btn.classList.add("active");
   document.getElementById("checkout-bar").style.display = (tabId === "menu") ? "flex" : "none";
 
-  // The Book Slot tab is stateless: it only mirrors the current basket and opens the shared form
-  if (tabId === "booking") renderBookingSummary();
+  // Book Slot tab: bring the shared form back here and start it empty
+  if (tabId === "booking") {
+    moveApptFormTo("booking");
+    resetBookingForm();
+  }
 }
 
-// Summary for the stateless Book Slot tab (same totals as #total-price / #appt-total)
-function renderBookingSummary() {
-  const box = document.getElementById("booking-summary");
-  if (!box) return;
+// Clears the visible form fields only — the cart/basket is never touched
+function resetBookingForm() {
+  const nameEl = document.getElementById("appt-name");
+  const phoneEl = document.getElementById("appt-phone");
+  const genderEl = document.getElementById("appt-gender");
+  const timeEl = document.getElementById("appt-time");
+  const dateEl = document.getElementById("appt-date");
 
-  const total = calculateTotal();
-  const chosenItems = menuItems.filter(item => (cart[item.id] || 0) > 0);
+  if (nameEl) nameEl.value = "";
+  if (phoneEl) phoneEl.value = "";
+  if (genderEl) genderEl.value = "";
+  if (timeEl) timeEl.value = "";
+  if (dateEl) dateEl.valueAsDate = new Date(); // today
 
-  if (!chosenItems.length) {
-    box.innerHTML = '<p class="booking-summary-empty">No services selected yet — add them from the Menu tab.</p>';
-    return;
-  }
+  renderApptServices();
+  renderApptPaymentStatus();
+}
 
-  box.innerHTML =
-    chosenItems.map(item => `
-      <div class="booking-summary-row">
-        <span class="booking-summary-name">${item.name}</span>
-        <span class="booking-summary-qty">x${cart[item.id]}</span>
-        <span class="booking-summary-price">₹${item.price * cart[item.id]}</span>
-      </div>
-    `).join("") +
-    `<div class="booking-summary-total"><span>Total</span><strong>₹${total}</strong></div>`;
+// The single form lives either in the Book Slot tab or inside #appt-modal
+function moveApptFormTo(target) {
+  const form = document.getElementById("appt-form");
+  if (!form) return;
+
+  const slot = target === "modal"
+    ? document.getElementById("appt-form-slot")
+    : document.getElementById("booking-form-slot");
+
+  if (slot && form.parentNode !== slot) slot.appendChild(form);
 }
 
 function renderMenu() {
@@ -426,6 +435,8 @@ function openApptModal() {
   const modal = document.getElementById("appt-modal");
   if (!modal) return;
 
+  moveApptFormTo("modal");
+
   const dateEl = document.getElementById("appt-date");
   if (dateEl && !dateEl.value) dateEl.valueAsDate = new Date();
 
@@ -494,7 +505,9 @@ function renderApptPaymentStatus() {
 }
 
 function handleAddApptService() {
-  closeApptModal();
+  const modal = document.getElementById("appt-modal");
+  if (modal && modal.classList.contains("open")) closeApptModal();
+
   const menuTabBtn = document.querySelector(".tab-btn");
   if (menuTabBtn) switchTab("menu", menuTabBtn);
 }
@@ -502,6 +515,8 @@ function handleAddApptService() {
 function closeApptModal() {
   const modal = document.getElementById("appt-modal");
   if (!modal) return;
+
+  moveApptFormTo("booking"); // hand the shared form back to the Book Slot tab
 
   modal.classList.remove("open");
   modal.style.display = "none";

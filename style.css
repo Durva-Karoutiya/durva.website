@@ -1025,74 +1025,12 @@ input, textarea, select {
   }
 }
 
-/* Book Slot tab: stateless panel that mirrors the basket and opens the shared form */
+/* Book Slot tab: hosts the shared booking form inline (single form, two slots) */
 .booking-box {
   text-align: center;
 }
 
-.booking-summary {
+.appt-form {
   margin-top: 12px;
-  padding: 4px 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #ffffff;
-}
-
-.booking-summary-empty {
-  margin: 10px 2px;
-  font-size: 12px;
-  color: #6b7280;
-}
-
-.booking-summary-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 0;
-  border-bottom: 1px dashed #e5e7eb;
-  font-size: 13px;
-}
-
-.booking-summary-row:last-child {
-  border-bottom: none;
-}
-
-.booking-summary-name {
-  flex: 1 1 auto;
-  min-width: 0;
   text-align: left;
-  color: #1f2937;
-}
-
-.booking-summary-qty {
-  font-weight: 700;
-  color: #6b7280;
-  white-space: nowrap;
-}
-
-.booking-summary-price {
-  font-weight: 700;
-  color: #b45309;
-  white-space: nowrap;
-}
-
-.booking-summary-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 4px;
-  padding: 9px 0 5px;
-  border-top: 1px solid #e5e7eb;
-  font-size: 14px;
-  color: #374151;
-}
-
-.booking-summary-total strong {
-  font-size: 16px;
-  color: #b45309;
-}
-
-.booking-cta {
-  margin-top: 14px;
 }
