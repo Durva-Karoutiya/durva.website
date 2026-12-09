@@ -218,15 +218,17 @@ function selectPaymentMethod(method) {
   btn.setAttribute("title", "Pay Now - selected: " + method);
   label.textContent = method === "QR Code" ? "QR" : method;
 
+  closePayNowMenu();
+
+  // Open the QR popup immediately so nothing below can prevent it from showing,
+  // and so re-selecting "QR Code" always re-opens it.
+  if (method === "QR Code") openQrModal();
+
   document.querySelectorAll("#pay-now-menu .pay-now-option").forEach(function (option) {
     const isSelected = option.getAttribute("data-method") === method;
     option.classList.toggle("selected", isSelected);
     option.setAttribute("aria-checked", isSelected ? "true" : "false");
   });
-
-  closePayNowMenu();
-
-  if (method === "QR Code") openQrModal();
 }
 
 // ---- QR payment popup (opened from Pay Now > QR Code) ----
@@ -242,6 +244,7 @@ function openQrModal() {
   }
 
   modal.classList.add("open");
+  modal.style.display = "flex"; // belt-and-braces: show even if the open class is overridden
   modal.setAttribute("aria-hidden", "false");
   document.addEventListener("keydown", handleQrModalKeydown);
 }
@@ -251,6 +254,7 @@ function closeQrModal() {
   if (!modal) return;
 
   modal.classList.remove("open");
+  modal.style.display = ""; // hand visibility back to the .open class / stylesheet
   modal.setAttribute("aria-hidden", "true");
   document.removeEventListener("keydown", handleQrModalKeydown);
 }

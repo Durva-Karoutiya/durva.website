@@ -490,7 +490,9 @@ input, textarea, select {
   justify-content: center;
   padding: 20px;
   background: rgba(17, 24, 39, 0.72);
-  z-index: 60;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 9999;
 }
 
 .qr-modal.open {
@@ -501,6 +503,7 @@ input, textarea, select {
   position: relative;
   width: 100%;
   max-width: 320px;
+  margin: auto;
   background: #ffffff;
   border: 2px solid #eab308;
   border-radius: 16px;
