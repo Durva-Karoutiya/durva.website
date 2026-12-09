@@ -134,6 +134,32 @@ function setupPage() {
     "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
     encodeURIComponent(currentUrl);
 }
+function togglePaymentBox() {
+  const paymentChoice = document.getElementById("paymentOption").value;
+  const upiBox = document.getElementById("upiPaymentBox");
+  const upiBtn = document.getElementById("directUpiBtn");
+
+  if (paymentChoice === "Payment Now") {
+    upiBox.style.display = "block";
+
+    // Optional: Grab your 'Estimated Total' amount if it has an ID (e.g., id="totalAmount")
+    const totalEl = document.getElementById("totalAmount"); 
+    if (totalEl) {
+      const amount = totalEl.innerText.replace(/[^0-9]/g, ""); // Extracts numbers only
+      if (amount && Number(amount) > 0) {
+        // Replace '8451003022@ybl' with your actual salon UPI ID
+        upiBtn.href = `upi://pay?pa=8451003022@ybl&pn=The%20Next%20Look&am=${amount}&cu=INR`;
+      }
+    }
+  } else {
+    upiBox.style.display = "none";
+  }
+}
+
+// Inside your existing WhatsApp booking button function, include:
+const paymentChoice = document.getElementById("paymentOption").value;
+// Add `*Payment Mode:* ${paymentChoice}` to your WhatsApp text string
+
 
 renderMenu();
 renderReviews();

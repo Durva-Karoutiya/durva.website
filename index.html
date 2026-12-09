@@ -133,5 +133,31 @@
   </div>
 
   <script src="script.js"></script>
+  <!-- Payment Pill Dropdown -->
+<div class="payment-pill-wrapper">
+  <label for="paymentOption" class="sr-only">Payment Preference</label>
+  <select id="paymentOption" name="paymentOption" class="payment-pill" onchange="togglePaymentBox()">
+    <option value="Payment After Service" selected>💳 Payment After Service</option>
+    <option value="Payment Now">⚡ Payment Now (UPI / QR)</option>
+  </select>
+</div>
+
+<!-- Hidden UPI Payment Box (Shows when 'Payment Now' is selected) -->
+<div id="upiPaymentBox" class="upi-box" style="display: none;">
+  <p class="upi-title">Scan & Pay via GPay / PhonePe / Paytm</p>
+  
+  <!-- Replace 'your-qr-image.png' with your actual UPI QR image path -->
+  <img src="your-qr-image.png" alt="Salon UPI QR Code" class="upi-qr-img" />
+  
+  <p class="upi-id-text">UPI ID: <strong>8451003022@ybl</strong></p>
+  
+  <!-- Direct UPI App Link for Mobile Users (Replace pa= with your real UPI ID) -->
+  <a id="directUpiBtn" href="upi://pay?pa=8451003022@ybl&pn=The%20Next%20Look&cu=INR" class="upi-pay-btn">
+    📲 Pay Directly via UPI App
+  </a>
+  
+  <p class="upi-note">*Please share payment screenshot on WhatsApp after booking.</p>
+</div>
+
 </body>
 </html>
