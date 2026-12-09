@@ -66,21 +66,56 @@ function calculateTotal() {
   return total;
 }
 
+function getBookingFieldValue(id) {
+  const el = document.getElementById(id);
+  return el && el.value ? el.value.trim() : "";
+}
+
 function sendWhatsAppOrder() {
-  const total = calculateTotal();
-  if (total === 0) return alert("Please add at least one service!");
-  const name = document.getElementById("cust-name").value.trim() || "Customer";
-  const time = document.getElementById("cust-time").value.trim() || "Today";
+  // Single source of truth for the WhatsApp booking message:
+  // appointment form fields (if filled) + chosen services + total + payment mode.
+  const name = getBookingFieldValue("appt-name") || getBookingFieldValue("cust-name");
+  const phone = getBookingFieldValue("appt-phone");
+  const email = getBookingFieldValue("appt-email");
+  const city = getBookingFieldValue("appt-city");
+  const location = getBookingFieldValue("appt-location");
+  const gender = getBookingFieldValue("appt-gender");
+  const serviceType = getBookingFieldValue("appt-service");
+  const date = getBookingFieldValue("appt-date");
+  const time = getBookingFieldValue("appt-time") || getBookingFieldValue("cust-time");
+
+  if (!name || !phone || !city || !location || !gender || !date || !time) {
+    return alert("Please fill Name, Contact, City, Location, Gender, Preferred Date and Time.");
+  }
+
+  const total = calculateTotal(); // keeps #total-price in sync with the message
+  const chosenItems = menuItems.filter(item => (cart[item.id] || 0) > 0);
 
   let message = `*✂️ New Booking - ${SHOP_NAME}*\n\n`;
-  menuItems.forEach(item => {
-    if (cart[item.id] > 0) message += `• ${item.name} x ${cart[item.id]} = ₹${item.price * cart[item.id]}\n`;
-  });
-  message += `\n*Total: ₹${total}*\n*Name:* ${name}\n*Preferred Time:* ${time}`;
+  if (chosenItems.length) {
+    chosenItems.forEach(item => {
+      message += `• ${item.name} x ${cart[item.id]} = ₹${item.price * cart[item.id]}\n`;
+    });
+    message += `*Total: ₹${total}*\n\n`;
+  }
+
+  message += `*Name:* ${name}\n`;
+  message += `*Contact:* ${phone}\n`;
+  if (email) message += `*Email:* ${email}\n`;
+  message += `*City:* ${city}\n`;
+  message += `*Location:* ${location}\n`;
+  message += `*Gender:* ${gender}\n`;
+  if (serviceType) message += `*Service Type:* ${serviceType}\n`;
+  message += `*Preferred Date:* ${date}\n`;
+  message += `*Preferred Time:* ${time}\n`;
+
   const paymentMode = getSelectedPaymentMethod();
-  if (paymentMode) message += `\n*Payment Mode:* ${paymentMode}`;
+  if (paymentMode) message += `*Payment Mode:* ${paymentMode}\n`;
+  if (!chosenItems.length) message += `\n_Services: not selected yet_`;
+
   const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank");
+  closeApptModal();
 }
 
 function sendBookingWhatsApp() {
@@ -453,43 +488,6 @@ function handleApptModalBackdropClick(event) {
 }
 
 function sendAppointmentWhatsApp() {
-  const fieldValue = function (id) {
-    const el = document.getElementById(id);
-    return el && el.value ? el.value.trim() : "";
-  };
-
-  const name = fieldValue("appt-name");
-  const phone = fieldValue("appt-phone");
-  const email = fieldValue("appt-email");
-  const city = fieldValue("appt-city");
-  const location = fieldValue("appt-location");
-  const gender = fieldValue("appt-gender");
-  const service = fieldValue("appt-service");
-  const date = fieldValue("appt-date");
-  const time = fieldValue("appt-time");
-
-  if (!name || !phone || !city || !location || !gender || !date || !time) {
-    return alert("Please fill Name, Contact, City, Location, Gender, Preferred Date and Time.");
-  }
-
-  let message = `*📅 Appointment Request - ${SHOP_NAME}*\n\n`;
-  message += `*Name:* ${name}\n`;
-  message += `*Contact:* ${phone}\n`;
-  if (email) message += `*Email:* ${email}\n`;
-  message += `*City:* ${city}\n`;
-  message += `*Location:* ${location}\n`;
-  message += `*Gender:* ${gender}\n`;
-  if (service) message += `*Service Type:* ${service}\n`;
-  message += `*Preferred Date:* ${date}\n`;
-  message += `*Preferred Time:* ${time}\n`;
-
-  const totalEl = document.getElementById("total-price");
-  const total = totalEl ? String(totalEl.innerText || "").replace(/[^0-9]/g, "") : "";
-  if (total && Number(total) > 0) message += `*Estimated Total:* ₹${total}\n`;
-
-  const paymentMode = getSelectedPaymentMethod();
-  if (paymentMode) message += `*Payment Mode:* ${paymentMode}\n`;
-
-  window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
-  closeApptModal();
+  // Kept for backwards compatibility: older cached markup may still call this.
+  return sendWhatsAppOrder();
 }

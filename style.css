@@ -748,27 +748,11 @@ input, textarea, select {
   color: #1f2937;
 }
 
-.appt-submit {
+/* Green WhatsApp button inside the appointment card (replaces the old bar button) */
+.appt-wa-btn {
   width: 100%;
   margin-top: 14px;
-  background: #111827;
-  color: #fde047;
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease,
-              box-shadow 0.18s ease, transform 0.18s ease;
-}
-
-.appt-submit:hover {
-  background: #eab308;
-  color: #111827;
-  box-shadow: 0 8px 18px rgba(234, 179, 8, 0.38);
-  transform: translateY(-2px);
+  text-align: center;
 }
 
 @keyframes apptPopIn {
@@ -846,14 +830,7 @@ input, textarea, select {
     margin: 0 6px;
   }
 
-  .whatsapp-btn {
-    flex: 1 1 100%;
-    padding: 11px 16px;
-    text-align: center;
-    white-space: nowrap;
-  }
-
   body {
-    padding-bottom: 140px;
+    padding-bottom: 90px;
   }
 }
