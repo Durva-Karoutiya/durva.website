@@ -252,14 +252,14 @@ function getQrModal() {
       '<p class="qr-modal-sub">Scan with GPay / PhonePe / Paytm or any UPI app</p>' +
       '<img class="qr-modal-img" src="assets/images/payment-qr.jpeg" alt="Salon payment QR code" width="240" height="240" />' +
       '<p class="qr-modal-amount">Estimated Total: <strong id="qr-modal-total">&#8377;0</strong></p>' +
-      '<button type="button" class="qr-modal-done">Done</button>' +
+      '<a class="qr-modal-done qr-modal-download" href="assets/images/payment-qr.jpeg" download="payment-qr.jpeg">&#11015; Download QR Code</a>' +
     "</div>";
 
   modal.addEventListener("click", handleQrModalBackdropClick);
   const closeBtn = modal.querySelector(".qr-modal-close");
-  const doneBtn = modal.querySelector(".qr-modal-done");
   if (closeBtn) closeBtn.addEventListener("click", closeQrModal);
-  if (doneBtn) doneBtn.addEventListener("click", closeQrModal);
+  // The "Download" link needs no handler: it is a plain anchor with a download attribute,
+  // so the popup stays open and the file is fetched without leaving the page.
 
   document.body.appendChild(modal);
   return modal;

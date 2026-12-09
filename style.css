@@ -585,6 +585,13 @@ input, textarea, select {
   background: #1f2937;
 }
 
+/* The Download link reuses .qr-modal-done's look; anchors need block display + no underline */
+.qr-modal-download {
+  display: block;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
 @keyframes qrPopIn {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
