@@ -579,10 +579,17 @@ input, textarea, select {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease,
+              box-shadow 0.18s ease, transform 0.18s ease;
 }
 
-.qr-modal-done:hover {
-  background: #1f2937;
+/* Clearly visible hover for the modal action (button + Download link share it) */
+.qr-modal-done:hover,
+.qr-modal-download:hover {
+  background: #eab308;
+  color: #111827;
+  box-shadow: 0 8px 18px rgba(234, 179, 8, 0.38);
+  transform: translateY(-2px);
 }
 
 /* The Download link reuses .qr-modal-done's look; anchors need block display + no underline */

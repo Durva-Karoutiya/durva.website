@@ -308,3 +308,51 @@ function handleQrModalBackdropClick(event) {
   const modal = document.getElementById("qr-modal");
   if (modal && event.target === modal) closeQrModal();
 }
+
+// ---- QR download: fetch as Blob and save as payment-qr.jpeg (with native <a download> fallback) ----
+function handleQrDownloadClick(event) {
+  const target = event.target;
+  const link = target && target.closest ? target.closest(".qr-modal-download") : null;
+  if (!link) return;
+
+  // Second pass of our own fallback click: let the anchor's native download run untouched.
+  if (link.getAttribute("data-native-download") === "1") {
+    link.removeAttribute("data-native-download");
+    return;
+  }
+
+  // No fetch/Blob support (older browsers): the plain href + download attribute still works.
+  if (typeof fetch !== "function" || typeof Blob !== "function" ||
+      typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+    return;
+  }
+
+  const href = link.getAttribute("href");
+  const fileName = link.getAttribute("download") || "payment-qr.jpeg";
+  event.preventDefault(); // we hand the file to the browser ourselves
+
+  fetch(href)
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.blob();
+    })
+    .then(function (blob) {
+      const objectUrl = URL.createObjectURL(blob);
+      const tempLink = document.createElement("a");
+      tempLink.href = objectUrl;
+      tempLink.download = fileName;
+      tempLink.style.display = "none";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+      setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1000);
+    })
+    .catch(function () {
+      // Clean fallback (e.g. file://, blocked request, network error): use the native anchor.
+      link.setAttribute("data-native-download", "1");
+      link.click();
+      link.removeAttribute("data-native-download");
+    });
+}
+
+document.addEventListener("click", handleQrDownloadClick);
