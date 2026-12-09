@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE NEXT LOOK - Professional Family Salon | Badlapur</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -146,10 +146,16 @@
         </li>
       </ul>
     </div>
+    <button type="button" class="appt-pill" id="appt-btn" aria-haspopup="dialog"
+            aria-label="Your Booking Details" onclick="openApptModal()">
+      <span class="appt-pill-full">📋 Your Details</span>
+      <span class="appt-pill-mid">Details</span>
+      <span class="appt-pill-icon" aria-hidden="true">📋</span>
+    </button>
     <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">Book on WhatsApp</button>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
   <!-- Payment Pill Dropdown -->
 <div class="payment-pill-wrapper">
   <label for="paymentOption" class="sr-only">Payment Preference</label>
@@ -185,6 +191,92 @@
     <img id="qr-modal-img" class="qr-modal-img" src="assets/images/payment-qr.jpeg" alt="Salon payment QR code" width="240" height="240" />
     <p class="qr-modal-amount">Estimated Total: <strong id="qr-modal-total">₹0</strong></p>
     <a class="qr-modal-done qr-modal-download" href="assets/images/payment-qr.jpeg" download="payment-qr.jpeg">⬇ Download QR Code</a>
+  </div>
+</div>
+
+<!-- Appointment details popup (opened from the "Your Booking Details" pill in the bottom bar) -->
+<div id="appt-modal" class="appt-modal" role="dialog" aria-modal="true" aria-labelledby="appt-modal-title" aria-hidden="true" onclick="handleApptModalBackdropClick(event)">
+  <div class="appt-card">
+    <button type="button" class="appt-close" aria-label="Close appointment form" onclick="closeApptModal()">✕</button>
+    <h2 id="appt-modal-title" class="appt-title">Let's not wait for the 'Perfect Look'</h2>
+    <p class="appt-sub">Book An Appointment Now!</p>
+
+    <div class="appt-grid">
+      <div class="appt-field">
+        <label for="appt-name">Name <span class="appt-req">*</span></label>
+        <input type="text" id="appt-name" placeholder="Your full name" />
+      </div>
+      <div class="appt-field">
+        <label for="appt-phone">Contact <span class="appt-req">*</span></label>
+        <input type="tel" id="appt-phone" placeholder="10-digit mobile number" />
+      </div>
+      <div class="appt-field">
+        <label for="appt-email">Email Id</label>
+        <input type="email" id="appt-email" placeholder="you@email.com (optional)" />
+      </div>
+      <div class="appt-field">
+        <label for="appt-city">City <span class="appt-req">*</span></label>
+        <select id="appt-city">
+          <option value="">Select city</option>
+          <option value="Badlapur">Badlapur</option>
+          <option value="Ambernath">Ambernath</option>
+          <option value="Kalyan">Kalyan</option>
+          <option value="Ulhasnagar">Ulhasnagar</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="appt-field">
+        <label for="appt-location">Location <span class="appt-req">*</span></label>
+        <select id="appt-location">
+          <option value="">Select area</option>
+          <option value="Raut Chowk, Badlapur (E)">Raut Chowk, Badlapur (E)</option>
+          <option value="Badlapur (W)">Badlapur (W)</option>
+          <option value="Ambernath (E)">Ambernath (E)</option>
+          <option value="Ambernath (W)">Ambernath (W)</option>
+          <option value="Kalyan">Kalyan</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="appt-field">
+        <label for="appt-gender">Gender <span class="appt-req">*</span></label>
+        <select id="appt-gender">
+          <option value="">Select</option>
+          <option value="Female">Female</option>
+          <option value="Male">Male</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="appt-field">
+        <label for="appt-service">Service Type</label>
+        <select id="appt-service">
+          <option value="">Select service</option>
+          <option value="Haircut &amp; Styling">Haircut &amp; Styling</option>
+          <option value="Keratin / Hair Spa">Keratin / Hair Spa</option>
+          <option value="Facial / Clean-Up / D-Tan">Facial / Clean-Up / D-Tan</option>
+          <option value="Threading &amp; Waxing">Threading &amp; Waxing</option>
+          <option value="Manicure / Pedicure / Nail Art">Manicure / Pedicure / Nail Art</option>
+          <option value="Bridal / Party Make-up">Bridal / Party Make-up</option>
+        </select>
+      </div>
+      <div class="appt-field">
+        <label for="appt-date">Preferred Date <span class="appt-req">*</span></label>
+        <input type="date" id="appt-date" />
+      </div>
+      <div class="appt-field appt-field-full">
+        <label for="appt-time">Preferred Time <span class="appt-req">*</span></label>
+        <select id="appt-time">
+          <option value="">Select time slot</option>
+          <option value="10:30 AM">10:30 AM</option>
+          <option value="12:00 PM">12:00 PM</option>
+          <option value="02:00 PM">02:00 PM</option>
+          <option value="04:00 PM">04:00 PM</option>
+          <option value="06:00 PM">06:00 PM</option>
+          <option value="08:00 PM">08:00 PM</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="appt-submit" onclick="sendAppointmentWhatsApp()">Book Appointment</button>
   </div>
 </div>
 

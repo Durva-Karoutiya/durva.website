@@ -418,3 +418,78 @@ function handleQrDownloadClick(event) {
 }
 
 document.addEventListener("click", handleQrDownloadClick);
+
+// ---- Appointment details popup (opened from the "Your Details" pill in the bottom bar) ----
+function openApptModal() {
+  const modal = document.getElementById("appt-modal");
+  if (!modal) return;
+
+  const dateEl = document.getElementById("appt-date");
+  if (dateEl && !dateEl.value) dateEl.valueAsDate = new Date();
+
+  modal.classList.add("open");
+  modal.style.display = "flex";
+  modal.setAttribute("aria-hidden", "false");
+  document.addEventListener("keydown", handleApptModalKeydown);
+}
+
+function closeApptModal() {
+  const modal = document.getElementById("appt-modal");
+  if (!modal) return;
+
+  modal.classList.remove("open");
+  modal.style.display = "none";
+  modal.setAttribute("aria-hidden", "true");
+  document.removeEventListener("keydown", handleApptModalKeydown);
+}
+
+function handleApptModalKeydown(event) {
+  if (event.key === "Escape") closeApptModal();
+}
+
+function handleApptModalBackdropClick(event) {
+  const modal = document.getElementById("appt-modal");
+  if (modal && event.target === modal) closeApptModal();
+}
+
+function sendAppointmentWhatsApp() {
+  const fieldValue = function (id) {
+    const el = document.getElementById(id);
+    return el && el.value ? el.value.trim() : "";
+  };
+
+  const name = fieldValue("appt-name");
+  const phone = fieldValue("appt-phone");
+  const email = fieldValue("appt-email");
+  const city = fieldValue("appt-city");
+  const location = fieldValue("appt-location");
+  const gender = fieldValue("appt-gender");
+  const service = fieldValue("appt-service");
+  const date = fieldValue("appt-date");
+  const time = fieldValue("appt-time");
+
+  if (!name || !phone || !city || !location || !gender || !date || !time) {
+    return alert("Please fill Name, Contact, City, Location, Gender, Preferred Date and Time.");
+  }
+
+  let message = `*📅 Appointment Request - ${SHOP_NAME}*\n\n`;
+  message += `*Name:* ${name}\n`;
+  message += `*Contact:* ${phone}\n`;
+  if (email) message += `*Email:* ${email}\n`;
+  message += `*City:* ${city}\n`;
+  message += `*Location:* ${location}\n`;
+  message += `*Gender:* ${gender}\n`;
+  if (service) message += `*Service Type:* ${service}\n`;
+  message += `*Preferred Date:* ${date}\n`;
+  message += `*Preferred Time:* ${time}\n`;
+
+  const totalEl = document.getElementById("total-price");
+  const total = totalEl ? String(totalEl.innerText || "").replace(/[^0-9]/g, "") : "";
+  if (total && Number(total) > 0) message += `*Estimated Total:* ₹${total}\n`;
+
+  const paymentMode = getSelectedPaymentMethod();
+  if (paymentMode) message += `*Payment Mode:* ${paymentMode}\n`;
+
+  window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
+  closeApptModal();
+}
