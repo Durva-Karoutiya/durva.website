@@ -232,9 +232,55 @@ function selectPaymentMethod(method) {
 }
 
 // ---- QR payment popup (opened from Pay Now > QR Code) ----
+function getQrModal() {
+  let modal = document.getElementById("qr-modal");
+  if (modal) return modal;
+
+  // Safety net: if a cached/older index.html does not contain the popup markup,
+  // build it here so the popup still opens instead of silently doing nothing.
+  modal = document.createElement("div");
+  modal.id = "qr-modal";
+  modal.className = "qr-modal";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-hidden", "true");
+  modal.style.display = "none";
+  modal.innerHTML =
+    '<div class="qr-modal-card">' +
+      '<button type="button" class="qr-modal-close" aria-label="Close QR popup">&#10005;</button>' +
+      '<h2 class="qr-modal-title">Scan &amp; Pay</h2>' +
+      '<p class="qr-modal-sub">Scan with GPay / PhonePe / Paytm or any UPI app</p>' +
+      '<img class="qr-modal-img" src="assets/images/payment-qr.jpeg" alt="Salon payment QR code" width="240" height="240" />' +
+      '<p class="qr-modal-amount">Estimated Total: <strong id="qr-modal-total">&#8377;0</strong></p>' +
+      '<button type="button" class="qr-modal-done">Done</button>' +
+    "</div>";
+
+  modal.addEventListener("click", handleQrModalBackdropClick);
+  const closeBtn = modal.querySelector(".qr-modal-close");
+  const doneBtn = modal.querySelector(".qr-modal-done");
+  if (closeBtn) closeBtn.addEventListener("click", closeQrModal);
+  if (doneBtn) doneBtn.addEventListener("click", closeQrModal);
+
+  document.body.appendChild(modal);
+  return modal;
+}
+
 function openQrModal() {
-  const modal = document.getElementById("qr-modal");
+  const modal = getQrModal();
   if (!modal) return;
+
+  // Show the overlay first, so nothing after this can stop it appearing.
+  modal.classList.add("open");
+  modal.style.display = "flex";
+  modal.style.position = "fixed";
+  modal.style.inset = "0";
+  modal.style.zIndex = "9999";
+  modal.style.background = "rgba(17, 24, 39, 0.72)";
+  modal.style.alignItems = "center";
+  modal.style.justifyContent = "center";
+  modal.style.overflowY = "auto";
+  modal.setAttribute("aria-hidden", "false");
+  document.addEventListener("keydown", handleQrModalKeydown);
 
   const totalEl = document.getElementById("total-price");
   const modalTotalEl = document.getElementById("qr-modal-total");
@@ -242,11 +288,6 @@ function openQrModal() {
     const total = String(totalEl.innerText || "0").replace(/[^0-9]/g, "") || "0";
     modalTotalEl.textContent = "₹" + total;
   }
-
-  modal.classList.add("open");
-  modal.style.display = "flex"; // belt-and-braces: show even if the open class is overridden
-  modal.setAttribute("aria-hidden", "false");
-  document.addEventListener("keydown", handleQrModalKeydown);
 }
 
 function closeQrModal() {
@@ -254,7 +295,7 @@ function closeQrModal() {
   if (!modal) return;
 
   modal.classList.remove("open");
-  modal.style.display = ""; // hand visibility back to the .open class / stylesheet
+  modal.style.display = "none";
   modal.setAttribute("aria-hidden", "true");
   document.removeEventListener("keydown", handleQrModalKeydown);
 }

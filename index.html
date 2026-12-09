@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE NEXT LOOK - Professional Family Salon | Badlapur</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 
@@ -149,7 +149,7 @@
     <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">Book on WhatsApp</button>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=4"></script>
   <!-- Payment Pill Dropdown -->
 <div class="payment-pill-wrapper">
   <label for="paymentOption" class="sr-only">Payment Preference</label>
@@ -187,6 +187,54 @@
     <button type="button" class="qr-modal-done" onclick="closeQrModal()">Done</button>
   </div>
 </div>
+
+<!-- Fallback: if a browser still runs an older cached script.js without the QR popup code,
+     these handlers keep the Pay Now > QR Code popup working. Skipped when script.js is current. -->
+<script>
+(function () {
+  if (typeof window.openQrModal === "function") return; // current script.js already handles it
+
+  function showQrModal() {
+    var modal = document.getElementById("qr-modal");
+    if (!modal) return;
+    modal.classList.add("open");
+    modal.style.display = "flex";
+    modal.setAttribute("aria-hidden", "false");
+    var totalEl = document.getElementById("total-price");
+    var totalOut = document.getElementById("qr-modal-total");
+    if (totalEl && totalOut) {
+      totalOut.textContent = "\u20B9" + (String(totalEl.innerText || "0").replace(/[^0-9]/g, "") || "0");
+    }
+  }
+
+  function hideQrModal() {
+    var modal = document.getElementById("qr-modal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  window.openQrModal = showQrModal;
+  window.closeQrModal = hideQrModal;
+  window.handleQrModalBackdropClick = function (event) {
+    if (event && event.target && event.target.id === "qr-modal") hideQrModal();
+  };
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var modal = document.getElementById("qr-modal");
+    if (modal && modal.classList.contains("open")) hideQrModal();
+  });
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    if (!target.closest('#pay-now-menu .pay-now-option[data-method="QR Code"]')) return;
+    setTimeout(showQrModal, 0);
+  });
+})();
+</script>
 
 </body>
 </html>
