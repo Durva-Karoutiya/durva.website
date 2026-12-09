@@ -804,6 +804,71 @@ input, textarea, select {
   white-space: nowrap;
 }
 
+/* Per-row quantity / remove controls (inside #appt-services) */
+.appt-service-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.appt-service-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.appt-service-btn:hover {
+  background: #fef9e7;
+  border-color: #eab308;
+  color: #b45309;
+}
+
+.appt-service-btn:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 1px;
+}
+
+.appt-service-btn--remove {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.appt-service-btn--remove:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+@media (max-width: 400px) {
+  .appt-service-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .appt-service-name {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+
+  .appt-service-actions {
+    margin-left: auto;
+  }
+}
+
 .appt-services-foot {
   display: flex;
   align-items: center;

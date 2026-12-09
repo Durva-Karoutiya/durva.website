@@ -55,7 +55,8 @@ function renderMenu() {
 
 function updateQty(id, change) {
   cart[id] = Math.max(0, (cart[id] || 0) + change);
-  document.getElementById(`qty-${id}`).innerText = cart[id];
+  const qtyEl = document.getElementById(`qty-${id}`);
+  if (qtyEl) qtyEl.innerText = cart[id]; // menu card counter (may not exist in some flows)
   calculateTotal();
 }
 
@@ -483,12 +484,28 @@ function renderApptServices() {
         <span class="appt-service-name">${item.name}</span>
         <span class="appt-service-qty">x${cart[item.id]}</span>
         <span class="appt-service-price">₹${item.price * cart[item.id]}</span>
+        <span class="appt-service-actions">
+          <button type="button" class="appt-service-btn" aria-label="Decrease ${item.name}" title="Decrease quantity" onclick="changeApptServiceQty(${item.id}, -1)">−</button>
+          <button type="button" class="appt-service-btn appt-service-btn--remove" aria-label="Remove ${item.name}" title="Remove service" onclick="removeApptService(${item.id})">×</button>
+        </span>
       </div>
     `).join("");
   }
 
   const totalEl = document.getElementById("appt-total");
   if (totalEl) totalEl.innerText = total;
+}
+
+// Decrease one unit from the modal; quantity reaching 0 removes the row automatically
+function changeApptServiceQty(id, delta) {
+  updateQty(id, delta); // keeps cart + menu card counter + #total-price in sync
+  renderApptServices(); // refreshes rows + #appt-total
+}
+
+// Remove the service entirely (no confirmation, per requested behaviour)
+function removeApptService(id) {
+  updateQty(id, -(cart[id] || 0)); // qty -> 0, never negative
+  renderApptServices();
 }
 
 function renderApptPaymentStatus() {
