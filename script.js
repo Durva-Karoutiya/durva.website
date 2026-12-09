@@ -73,19 +73,15 @@ function getBookingFieldValue(id) {
 
 function sendWhatsAppOrder() {
   // Single source of truth for the WhatsApp booking message:
-  // appointment form fields (if filled) + chosen services + total + payment mode.
+  // appointment form fields + chosen services + total + payment status.
   const name = getBookingFieldValue("appt-name") || getBookingFieldValue("cust-name");
   const phone = getBookingFieldValue("appt-phone");
-  const email = getBookingFieldValue("appt-email");
-  const city = getBookingFieldValue("appt-city");
-  const location = getBookingFieldValue("appt-location");
   const gender = getBookingFieldValue("appt-gender");
-  const serviceType = getBookingFieldValue("appt-service");
   const date = getBookingFieldValue("appt-date");
   const time = getBookingFieldValue("appt-time") || getBookingFieldValue("cust-time");
 
-  if (!name || !phone || !city || !location || !gender || !date || !time) {
-    return alert("Please fill Name, Contact, City, Location, Gender, Preferred Date and Time.");
+  if (!name || !phone || !gender || !date || !time) {
+    return alert("Please fill Name, Contact, Gender, Preferred Date and Time.");
   }
 
   const total = calculateTotal(); // keeps #total-price in sync with the message
@@ -101,16 +97,10 @@ function sendWhatsAppOrder() {
 
   message += `*Name:* ${name}\n`;
   message += `*Contact:* ${phone}\n`;
-  if (email) message += `*Email:* ${email}\n`;
-  message += `*City:* ${city}\n`;
-  message += `*Location:* ${location}\n`;
   message += `*Gender:* ${gender}\n`;
-  if (serviceType) message += `*Service Type:* ${serviceType}\n`;
   message += `*Preferred Date:* ${date}\n`;
   message += `*Preferred Time:* ${time}\n`;
-
-  const paymentMode = getSelectedPaymentMethod();
-  if (paymentMode) message += `*Payment Mode:* ${paymentMode}\n`;
+  message += `*Payment Status:* ${getPaymentStatusLabel()}\n`;
   if (!chosenItems.length) message += `\n_Services: not selected yet_`;
 
   const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
@@ -462,10 +452,58 @@ function openApptModal() {
   const dateEl = document.getElementById("appt-date");
   if (dateEl && !dateEl.value) dateEl.valueAsDate = new Date();
 
+  renderApptServices();
+  renderApptPaymentStatus();
+
   modal.classList.add("open");
   modal.style.display = "flex";
   modal.setAttribute("aria-hidden", "false");
   document.addEventListener("keydown", handleApptModalKeydown);
+}
+
+// "Paid" when a QR/online method is chosen, otherwise COD (salon default)
+function getPaymentStatusLabel() {
+  const method = getSelectedPaymentMethod();
+  if (!method || method === "COD") return "COD";
+  return "Paid";
+}
+
+function renderApptServices() {
+  const list = document.getElementById("appt-services");
+  if (!list) return;
+
+  const total = calculateTotal(); // single source for the amount (also updates #total-price)
+  const chosenItems = menuItems.filter(item => (cart[item.id] || 0) > 0);
+
+  if (!chosenItems.length) {
+    list.innerHTML = '<p class="appt-services-empty">No services selected yet — use “+ Add Service”.</p>';
+  } else {
+    list.innerHTML = chosenItems.map(item => `
+      <div class="appt-service-row">
+        <span class="appt-service-name">${item.name}</span>
+        <span class="appt-service-qty">x${cart[item.id]}</span>
+        <span class="appt-service-price">₹${item.price * cart[item.id]}</span>
+      </div>
+    `).join("");
+  }
+
+  const totalEl = document.getElementById("appt-total");
+  if (totalEl) totalEl.innerText = total;
+}
+
+function renderApptPaymentStatus() {
+  const el = document.getElementById("appt-payment-status");
+  if (!el) return;
+
+  const status = getPaymentStatusLabel();
+  el.innerText = status;
+  el.classList.toggle("appt-status-paid", status !== "COD");
+}
+
+function handleAddApptService() {
+  closeApptModal();
+  const menuTabBtn = document.querySelector(".tab-btn");
+  if (menuTabBtn) switchTab("menu", menuTabBtn);
 }
 
 function closeApptModal() {

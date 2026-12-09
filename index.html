@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE NEXT LOOK - Professional Family Salon | Badlapur</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
 
@@ -154,7 +154,7 @@
     </button>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
   <!-- Payment Pill Dropdown -->
 <div class="payment-pill-wrapper">
   <label for="paymentOption" class="sr-only">Payment Preference</label>
@@ -210,51 +210,12 @@
         <input type="tel" id="appt-phone" placeholder="10-digit mobile number" />
       </div>
       <div class="appt-field">
-        <label for="appt-email">Email Id</label>
-        <input type="email" id="appt-email" placeholder="you@email.com (optional)" />
-      </div>
-      <div class="appt-field">
-        <label for="appt-city">City <span class="appt-req">*</span></label>
-        <select id="appt-city">
-          <option value="">Select city</option>
-          <option value="Badlapur">Badlapur</option>
-          <option value="Ambernath">Ambernath</option>
-          <option value="Kalyan">Kalyan</option>
-          <option value="Ulhasnagar">Ulhasnagar</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="appt-field">
-        <label for="appt-location">Location <span class="appt-req">*</span></label>
-        <select id="appt-location">
-          <option value="">Select area</option>
-          <option value="Raut Chowk, Badlapur (E)">Raut Chowk, Badlapur (E)</option>
-          <option value="Badlapur (W)">Badlapur (W)</option>
-          <option value="Ambernath (E)">Ambernath (E)</option>
-          <option value="Ambernath (W)">Ambernath (W)</option>
-          <option value="Kalyan">Kalyan</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="appt-field">
         <label for="appt-gender">Gender <span class="appt-req">*</span></label>
         <select id="appt-gender">
           <option value="">Select</option>
           <option value="Female">Female</option>
           <option value="Male">Male</option>
           <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="appt-field">
-        <label for="appt-service">Service Type</label>
-        <select id="appt-service">
-          <option value="">Select service</option>
-          <option value="Haircut &amp; Styling">Haircut &amp; Styling</option>
-          <option value="Keratin / Hair Spa">Keratin / Hair Spa</option>
-          <option value="Facial / Clean-Up / D-Tan">Facial / Clean-Up / D-Tan</option>
-          <option value="Threading &amp; Waxing">Threading &amp; Waxing</option>
-          <option value="Manicure / Pedicure / Nail Art">Manicure / Pedicure / Nail Art</option>
-          <option value="Bridal / Party Make-up">Bridal / Party Make-up</option>
         </select>
       </div>
       <div class="appt-field">
@@ -272,6 +233,22 @@
           <option value="06:00 PM">06:00 PM</option>
           <option value="08:00 PM">08:00 PM</option>
         </select>
+      </div>
+
+      <div class="appt-field appt-field-full">
+        <label>Selected Services</label>
+        <div id="appt-services" class="appt-services"></div>
+        <div class="appt-services-foot">
+          <span class="appt-total-label">Total: <strong>₹<span id="appt-total">0</span></strong></span>
+          <button type="button" class="appt-add-service" id="appt-add-service" onclick="handleAddApptService()">+ Add Service</button>
+        </div>
+      </div>
+
+      <div class="appt-field appt-field-full">
+        <div class="appt-status">
+          <span class="appt-status-label">Payment Status</span>
+          <strong class="appt-status-value" id="appt-payment-status">COD</strong>
+        </div>
       </div>
     </div>
 
