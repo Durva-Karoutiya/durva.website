@@ -225,4 +225,41 @@ function selectPaymentMethod(method) {
   });
 
   closePayNowMenu();
+
+  if (method === "QR Code") openQrModal();
+}
+
+// ---- QR payment popup (opened from Pay Now > QR Code) ----
+function openQrModal() {
+  const modal = document.getElementById("qr-modal");
+  if (!modal) return;
+
+  const totalEl = document.getElementById("total-price");
+  const modalTotalEl = document.getElementById("qr-modal-total");
+  if (totalEl && modalTotalEl) {
+    const total = String(totalEl.innerText || "0").replace(/[^0-9]/g, "") || "0";
+    modalTotalEl.textContent = "₹" + total;
+  }
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.addEventListener("keydown", handleQrModalKeydown);
+}
+
+function closeQrModal() {
+  const modal = document.getElementById("qr-modal");
+  if (!modal) return;
+
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.removeEventListener("keydown", handleQrModalKeydown);
+}
+
+function handleQrModalKeydown(event) {
+  if (event.key === "Escape") closeQrModal();
+}
+
+function handleQrModalBackdropClick(event) {
+  const modal = document.getElementById("qr-modal");
+  if (modal && event.target === modal) closeQrModal();
 }

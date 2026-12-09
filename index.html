@@ -176,5 +176,17 @@
   <p class="upi-note">*Please share payment screenshot on WhatsApp after booking.</p>
 </div>
 
+<!-- QR Code payment popup (opened from Pay Now > QR Code) -->
+<div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true" onclick="handleQrModalBackdropClick(event)">
+  <div class="qr-modal-card">
+    <button type="button" class="qr-modal-close" aria-label="Close QR popup" onclick="closeQrModal()">✕</button>
+    <h2 id="qr-modal-title" class="qr-modal-title">Scan &amp; Pay</h2>
+    <p class="qr-modal-sub">Scan with GPay / PhonePe / Paytm or any UPI app</p>
+    <img id="qr-modal-img" class="qr-modal-img" src="assets/images/payment-qr.jpeg" alt="Salon payment QR code" width="240" height="240" />
+    <p class="qr-modal-amount">Estimated Total: <strong id="qr-modal-total">₹0</strong></p>
+    <button type="button" class="qr-modal-done" onclick="closeQrModal()">Done</button>
+  </div>
+</div>
+
 </body>
 </html>
