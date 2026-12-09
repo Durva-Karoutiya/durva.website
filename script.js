@@ -250,7 +250,7 @@ function getQrModal() {
       '<button type="button" class="qr-modal-close" aria-label="Close QR popup">&#10005;</button>' +
       '<h2 class="qr-modal-title">Scan &amp; Pay</h2>' +
       '<p class="qr-modal-sub">Scan with GPay / PhonePe / Paytm or any UPI app</p>' +
-      '<img class="qr-modal-img" src="assets/images/payment-qr.jpeg" alt="Salon payment QR code" width="240" height="240" />' +
+      '<img id="qr-modal-img" class="qr-modal-img" src="assets/images/payment-qr.jpeg" alt="Salon payment QR code" width="240" height="240" />' +
       '<p class="qr-modal-amount">Estimated Total: <strong id="qr-modal-total">&#8377;0</strong></p>' +
       '<a class="qr-modal-done qr-modal-download" href="assets/images/payment-qr.jpeg" download="payment-qr.jpeg">&#11015; Download QR Code</a>' +
     "</div>";
@@ -288,6 +288,8 @@ function openQrModal() {
     const total = String(totalEl.innerText || "0").replace(/[^0-9]/g, "") || "0";
     modalTotalEl.textContent = "₹" + total;
   }
+
+  setQrModalImage(); // dynamic UPI QR for the live amount (local image as fallback)
 }
 
 function closeQrModal() {
@@ -309,7 +311,64 @@ function handleQrModalBackdropClick(event) {
   if (modal && event.target === modal) closeQrModal();
 }
 
-// ---- QR download: fetch as Blob and save as payment-qr.jpeg (with native <a download> fallback) ----
+// ---- QR popup image: dynamic UPI QR for the live amount, with the local image as fallback ----
+function buildUpiPaymentUrl(amount) {
+  return "upi://pay?pa=8451003022@ybl&pn=The%20Next%20Look&am=" + amount + "&cu=INR";
+}
+
+function getLiveAmount() {
+  const totalEl = document.getElementById("total-price");
+  if (!totalEl) return 0;
+
+  const raw = String(totalEl.innerText || totalEl.textContent || "");
+  const amount = parseFloat(raw.replace(/[^0-9.]/g, "")); // strip ₹, commas, spaces
+  return isFinite(amount) && amount > 0 ? amount : 0;
+}
+
+function getActiveQrSrc() {
+  const img = document.getElementById("qr-modal-img");
+  const src = img ? (img.currentSrc || img.src || img.getAttribute("src") || "") : "";
+  return src || "assets/images/payment-qr.jpeg";
+}
+
+function syncQrDownloadLink(src) {
+  const link = document.querySelector("#qr-modal .qr-modal-download");
+  if (!link) return;
+
+  const fileName = /\.png(\?|$)/i.test(src) || src.indexOf("qrserver.com") !== -1
+    ? "payment-qr.png"
+    : "payment-qr.jpeg";
+
+  link.setAttribute("href", src);
+  link.setAttribute("download", fileName);
+}
+
+function setQrModalImage() {
+  const img = document.getElementById("qr-modal-img");
+  if (!img) return;
+
+  const fallbackSrc = "assets/images/payment-qr.jpeg";
+  const amount = getLiveAmount();
+  const nextSrc = amount > 0
+    ? "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
+      encodeURIComponent(buildUpiPaymentUrl(amount))
+    : fallbackSrc;
+
+  // If the generated QR cannot load (offline / blocked), drop back to the local image once.
+  img.setAttribute("data-fallback", "0");
+  img.onerror = function () {
+    if (img.getAttribute("data-fallback") === "1") return;
+    img.setAttribute("data-fallback", "1");
+    img.onerror = null;
+    img.src = fallbackSrc;
+    syncQrDownloadLink(fallbackSrc);
+  };
+
+  img.src = nextSrc;
+  syncQrDownloadLink(nextSrc);
+}
+
+// ---- QR download: fetch the ACTIVE image as a Blob (with native <a download> fallback) ----
 function handleQrDownloadClick(event) {
   const target = event.target;
   const link = target && target.closest ? target.closest(".qr-modal-download") : null;
@@ -321,14 +380,17 @@ function handleQrDownloadClick(event) {
     return;
   }
 
+  // Download whichever image the popup is currently showing (dynamic UPI QR or local fallback).
+  const href = getActiveQrSrc();
+  const fileName = link.getAttribute("download") || "payment-qr.jpeg";
+  link.setAttribute("href", href); // keep the native fallback pointing at the same file
+
   // No fetch/Blob support (older browsers): the plain href + download attribute still works.
   if (typeof fetch !== "function" || typeof Blob !== "function" ||
       typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
     return;
   }
 
-  const href = link.getAttribute("href");
-  const fileName = link.getAttribute("download") || "payment-qr.jpeg";
   event.preventDefault(); // we hand the file to the browser ourselves
 
   fetch(href)
