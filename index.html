@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE NEXT LOOK - Professional Family Salon | Badlapur</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
 
@@ -34,47 +34,15 @@
       </div>
     </div>
 
-    <!-- TAB 2: ONLINE APPOINTMENT BOOKING -->
+    <!-- TAB 2: BOOKING (stateless - opens the shared details modal) -->
     <div id="booking" class="section">
-      <div class="box">
+      <div class="box booking-box">
         <strong>📅 Book Salon Appointment</strong>
-        <p class="sub-text">Reserve your slot in advance and get instant confirmation on WhatsApp.</p>
+        <p class="sub-text">Pick your services from the Menu tab, then confirm your details in one place.</p>
 
-        <label>Your Full Name *</label>
-        <input type="text" id="book-name" placeholder="Enter your name" />
+        <div class="booking-summary" id="booking-summary"></div>
 
-        <label>Your Mobile Number *</label>
-        <input type="tel" id="book-phone" placeholder="e.g., 9876543210" />
-
-        <label>Select Date *</label>
-        <input type="date" id="book-date" />
-
-        <label>Preferred Time Slot *</label>
-        <select id="book-time">
-          <option value="10:30 AM">10:30 AM</option>
-          <option value="12:00 PM">12:00 PM</option>
-          <option value="02:00 PM">02:00 PM</option>
-          <option value="04:00 PM">04:00 PM</option>
-          <option value="06:00 PM">06:00 PM</option>
-          <option value="08:00 PM">08:00 PM</option>
-        </select>
-
-        <label>Service Type</label>
-        <select id="book-service">
-          <option value="Haircut & Styling">Haircut & Styling</option>
-          <option value="Keratin / Hair Spa">Keratin / Hair Spa</option>
-          <option value="Facial / Clean-Up / D-Tan">Facial / Clean-Up / D-Tan</option>
-          <option value="Threading & Waxing">Threading & Waxing</option>
-          <option value="Manicure / Pedicure / Nail Art">Manicure / Pedicure / Nail Art</option>
-          <option value="Bridal / Party Make-up">Bridal / Party Make-up</option>
-        </select>
-
-        <label>Special Request (Optional)</label>
-        <input type="text" id="book-note" placeholder="Any special request" />
-
-        <button class="primary-btn whatsapp-bg" onclick="sendBookingWhatsApp()">
-          ✅ Confirm Booking on WhatsApp
-        </button>
+        <button type="button" class="primary-btn booking-cta" onclick="openApptModal()">📋 Open Booking Form</button>
       </div>
     </div>
 
@@ -154,32 +122,7 @@
     </button>
   </div>
 
-  <script src="script.js?v=8"></script>
-  <!-- Payment Pill Dropdown -->
-<div class="payment-pill-wrapper">
-  <label for="paymentOption" class="sr-only">Payment Preference</label>
-  <select id="paymentOption" name="paymentOption" class="payment-pill" onchange="togglePaymentBox()">
-    <option value="Payment After Service" selected>💳 Payment After Service</option>
-    <option value="Payment Now">⚡ Payment Now (UPI / QR)</option>
-  </select>
-</div>
-
-<!-- Hidden UPI Payment Box (Shows when 'Payment Now' is selected) -->
-<div id="upiPaymentBox" class="upi-box" style="display: none;">
-  <p class="upi-title">Scan & Pay via GPay / PhonePe / Paytm</p>
-  
-  <!-- Replace 'your-qr-image.png' with your actual UPI QR image path -->
-  <img src="assets/images/payment-qr.jpeg" alt="Salon UPI QR Code" class="upi-qr-img" />
-  
-  <p class="upi-id-text">UPI ID: <strong>8451003022@ybl</strong></p>
-  
-  <!-- Direct UPI App Link for Mobile Users (Replace pa= with your real UPI ID) -->
-  <a id="directUpiBtn" href="upi://pay?pa=8451003022@ybl&pn=The%20Next%20Look&cu=INR" class="upi-pay-btn">
-    📲 Pay Directly via UPI App
-  </a>
-  
-  <p class="upi-note">*Please share payment screenshot on WhatsApp after booking.</p>
-</div>
+  <script src="script.js?v=9"></script>
 
 <!-- QR Code payment popup (opened from Pay Now > QR Code) -->
 <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true" onclick="handleQrModalBackdropClick(event)">

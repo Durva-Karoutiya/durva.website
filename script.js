@@ -34,6 +34,33 @@ function switchTab(tabId, btn) {
   document.getElementById(tabId).classList.add("active");
   btn.classList.add("active");
   document.getElementById("checkout-bar").style.display = (tabId === "menu") ? "flex" : "none";
+
+  // The Book Slot tab is stateless: it only mirrors the current basket and opens the shared form
+  if (tabId === "booking") renderBookingSummary();
+}
+
+// Summary for the stateless Book Slot tab (same totals as #total-price / #appt-total)
+function renderBookingSummary() {
+  const box = document.getElementById("booking-summary");
+  if (!box) return;
+
+  const total = calculateTotal();
+  const chosenItems = menuItems.filter(item => (cart[item.id] || 0) > 0);
+
+  if (!chosenItems.length) {
+    box.innerHTML = '<p class="booking-summary-empty">No services selected yet — add them from the Menu tab.</p>';
+    return;
+  }
+
+  box.innerHTML =
+    chosenItems.map(item => `
+      <div class="booking-summary-row">
+        <span class="booking-summary-name">${item.name}</span>
+        <span class="booking-summary-qty">x${cart[item.id]}</span>
+        <span class="booking-summary-price">₹${item.price * cart[item.id]}</span>
+      </div>
+    `).join("") +
+    `<div class="booking-summary-total"><span>Total</span><strong>₹${total}</strong></div>`;
 }
 
 function renderMenu() {
@@ -109,30 +136,6 @@ function sendWhatsAppOrder() {
   closeApptModal();
 }
 
-function sendBookingWhatsApp() {
-  const name = document.getElementById("book-name").value.trim();
-  const phone = document.getElementById("book-phone").value.trim();
-  const date = document.getElementById("book-date").value;
-  const time = document.getElementById("book-time").value;
-  const service = document.getElementById("book-service").value;
-  const note = document.getElementById("book-note").value.trim() || "None";
-
-  if (!name || !phone || !date) {
-    return alert("Please enter your Name, Mobile Number, and Date to book!");
-  }
-
-  let message = `*📅 New Slot Booking - ${SHOP_NAME}*\n\n`;
-  message += `*Name:* ${name}\n`;
-  message += `*Mobile:* ${phone}\n`;
-  message += `*Date:* ${date}\n`;
-  message += `*Time:* ${time}\n`;
-  message += `*Service:* ${service}\n`;
-  message += `*Special Note:* ${note}`;
-
-  const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
-  window.open(waUrl, "_blank");
-}
-
 function renderReviews() {
   document.getElementById("reviews-list").innerHTML = reviews.map(r => `
     <div class="review-item">
@@ -155,39 +158,12 @@ function addReview() {
 
 function setupPage() {
   document.getElementById("google-review-link").href = GOOGLE_MAPS_REVIEW_URL;
-  document.getElementById("book-date").valueAsDate = new Date();
   const currentUrl = window.location.href;
   document.getElementById("live-url-text").innerText = currentUrl;
   document.getElementById("qr-image").src =
     "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
     encodeURIComponent(currentUrl);
 }
-function togglePaymentBox() {
-  const paymentChoice = document.getElementById("paymentOption").value;
-  const upiBox = document.getElementById("upiPaymentBox");
-  const upiBtn = document.getElementById("directUpiBtn");
-
-  if (paymentChoice === "Payment Now") {
-    upiBox.style.display = "block";
-
-    // Optional: Grab your 'Estimated Total' amount if it has an ID (e.g., id="totalAmount")
-    const totalEl = document.getElementById("totalAmount"); 
-    if (totalEl) {
-      const amount = totalEl.innerText.replace(/[^0-9]/g, ""); // Extracts numbers only
-      if (amount && Number(amount) > 0) {
-        // Replace '8451003022@ybl' with your actual salon UPI ID
-        upiBtn.href = `upi://pay?pa=8451003022@ybl&pn=The%20Next%20Look&am=${amount}&cu=INR`;
-      }
-    }
-  } else {
-    upiBox.style.display = "none";
-  }
-}
-
-// Inside your existing WhatsApp booking button function, include:
-const paymentChoice = document.getElementById("paymentOption")?.value || "";
-// Add `*Payment Mode:* ${paymentChoice}` to your WhatsApp text string
-
 
 renderMenu();
 renderReviews();
