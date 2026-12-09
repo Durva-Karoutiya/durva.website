@@ -77,6 +77,8 @@ function sendWhatsAppOrder() {
     if (cart[item.id] > 0) message += `• ${item.name} x ${cart[item.id]} = ₹${item.price * cart[item.id]}\n`;
   });
   message += `\n*Total: ₹${total}*\n*Name:* ${name}\n*Preferred Time:* ${time}`;
+  const paymentMode = getSelectedPaymentMethod();
+  if (paymentMode) message += `\n*Payment Mode:* ${paymentMode}`;
   const waUrl = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank");
 }
@@ -157,10 +159,70 @@ function togglePaymentBox() {
 }
 
 // Inside your existing WhatsApp booking button function, include:
-const paymentChoice = document.getElementById("paymentOption").value;
+const paymentChoice = document.getElementById("paymentOption")?.value || "";
 // Add `*Payment Mode:* ${paymentChoice}` to your WhatsApp text string
 
 
 renderMenu();
 renderReviews();
 setupPage();
+
+// ---- Bottom bar only: "Pay Now" pill dropdown ----
+function getSelectedPaymentMethod() {
+  const btn = document.getElementById("pay-now-btn");
+  return btn ? btn.getAttribute("data-method") || "" : "";
+}
+
+function setPayNowMenu(open) {
+  const menu = document.getElementById("pay-now-menu");
+  const btn = document.getElementById("pay-now-btn");
+  if (!menu || !btn) return;
+  menu.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function closePayNowMenu() {
+  setPayNowMenu(false);
+  document.removeEventListener("click", handlePayNowOutsideClick);
+}
+
+function handlePayNowOutsideClick(event) {
+  const wrap = document.querySelector(".pay-now-wrap");
+  if (wrap && event.target instanceof Node && wrap.contains(event.target)) return;
+  closePayNowMenu();
+}
+
+function togglePayNowMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById("pay-now-menu");
+  if (!menu) return;
+
+  const willOpen = !menu.classList.contains("open");
+  setPayNowMenu(willOpen);
+
+  if (willOpen) {
+    document.addEventListener("click", handlePayNowOutsideClick);
+  } else {
+    document.removeEventListener("click", handlePayNowOutsideClick);
+  }
+}
+
+function selectPaymentMethod(method) {
+  const btn = document.getElementById("pay-now-btn");
+  const label = document.getElementById("pay-now-label");
+  if (!btn || !label) return;
+
+  btn.setAttribute("data-method", method);
+  btn.classList.add("has-selection");
+  btn.setAttribute("aria-label", "Pay Now - selected: " + method);
+  btn.setAttribute("title", "Pay Now - selected: " + method);
+  label.textContent = method === "QR Code" ? "QR" : method;
+
+  document.querySelectorAll("#pay-now-menu .pay-now-option").forEach(function (option) {
+    const isSelected = option.getAttribute("data-method") === method;
+    option.classList.toggle("selected", isSelected);
+    option.setAttribute("aria-checked", isSelected ? "true" : "false");
+  });
+
+  closePayNowMenu();
+}

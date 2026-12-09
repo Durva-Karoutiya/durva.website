@@ -129,6 +129,23 @@
       <div class="bill-label">Estimated Total</div>
       <div class="bill-amount">₹<span id="total-price">0</span></div>
     </div>
+    <div class="pay-now-wrap">
+      <button type="button" class="pay-now-pill" id="pay-now-btn"
+              aria-haspopup="true" aria-expanded="false" aria-label="Pay Now"
+              onclick="togglePayNowMenu(event)"
+              onkeydown="if (event.key === 'Escape') closePayNowMenu()">
+        <span class="pay-now-label" id="pay-now-label"><span class="pay-now-full">Pay Now</span><span class="pay-now-short">Pay</span></span>
+        <span class="pay-now-caret" aria-hidden="true">▾</span>
+      </button>
+      <ul class="pay-now-menu" id="pay-now-menu" role="menu" aria-label="Payment method">
+        <li role="none">
+          <button type="button" class="pay-now-option" role="menuitemradio" aria-checked="false" data-method="COD" onclick="selectPaymentMethod('COD')">💵 COD</button>
+        </li>
+        <li role="none">
+          <button type="button" class="pay-now-option" role="menuitemradio" aria-checked="false" data-method="QR Code" onclick="selectPaymentMethod('QR Code')">📱 QR Code</button>
+        </li>
+      </ul>
+    </div>
     <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">Book on WhatsApp</button>
   </div>
 

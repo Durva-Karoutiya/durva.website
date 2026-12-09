@@ -335,3 +335,148 @@ input, textarea, select {
   to { opacity: 1; transform: translateY(0); }
 }
 }
+
+/* ---- Bottom bar only: "Pay Now" pill dropdown ---- */
+.pay-now-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 8px;
+}
+
+.pay-now-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  background: #1f2937;
+  color: #fde047;
+  border: 1.5px solid #eab308;
+  border-radius: 9999px;
+  padding: 8px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pay-now-pill:hover {
+  background: #243040;
+}
+
+.pay-now-pill:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+/* Selected state: pill turns gold and shows the chosen method */
+.pay-now-pill.has-selection {
+  background: #eab308;
+  border-color: #fde047;
+  color: #111827;
+}
+
+.pay-now-pill.has-selection:hover {
+  background: #facc15;
+}
+
+.pay-now-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pay-now-short {
+  display: none;
+}
+
+.pay-now-caret {
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.pay-now-menu {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  min-width: 132px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #111827;
+  border: 1px solid #eab308;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  display: none;
+  z-index: 30;
+}
+
+.pay-now-menu.open {
+  display: block;
+}
+
+.pay-now-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.pay-now-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  color: #f9fafb;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pay-now-option:hover,
+.pay-now-option:focus-visible {
+  background: rgba(234, 179, 8, 0.18);
+  outline: none;
+}
+
+.pay-now-option.selected {
+  color: #fde047;
+}
+
+.pay-now-option.selected::after {
+  content: "✓";
+  font-size: 11px;
+}
+
+@media (max-width: 420px) {
+  .pay-now-wrap {
+    margin: 0 6px;
+  }
+
+  .pay-now-full {
+    display: none;
+  }
+
+  .pay-now-short {
+    display: inline;
+  }
+
+  .pay-now-pill {
+    gap: 4px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
