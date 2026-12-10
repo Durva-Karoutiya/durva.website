@@ -1340,6 +1340,19 @@ body.tnl-info {
   border-color: rgba(234, 179, 8, 0.35);
 }
 
+/* Photo inside a highlight card — fixed 16:9 frame, crop biased upward to protect faces */
+.tnl-exp-card-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 30%;
+  margin: 0 0 8px;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  border-radius: 8px;
+  background: #e5e7eb;
+}
+
 .tnl-exp-icon,
 .tnl-exp-badge {
   display: inline-flex;
