@@ -1424,32 +1424,39 @@ body.tnl-info {
 
 /* 4) Value pills */
 .tnl-exp-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .tnl-exp-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
+  width: 100%;
   padding: 5px 10px;
   border-radius: 9999px;
   background: #fef9e7;
   border: 1px solid rgba(234, 179, 8, 0.55);
   font-size: 10.5px;
   font-weight: 700;
+  text-align: center;
   color: #b45309;
 }
 
 /* 5) Brand badges */
 .tnl-exp-brands {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
 .tnl-exp-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   padding: 8px 12px;
   border-radius: 10px;
   background: #fef9e7;
@@ -1457,6 +1464,7 @@ body.tnl-info {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.3px;
+  text-align: center;
   color: #b45309;
 }
 
