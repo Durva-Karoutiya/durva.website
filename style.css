@@ -1387,25 +1387,37 @@ body.tnl-info {
   color: #6b7280;
 }
 
-/* Highlight-card head: icon chip + title share one row, vertically centred */
+/* Highlight-card head: icon chip + title share a single row, vertically centred.
+   flex-wrap: nowrap keeps icon and title on one line at every card width; the
+   title is the only flexible child, so the head always lines up identically. */
 .tnl-exp-card-head {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-width: 0;
   margin: 0 0 4px;
 }
 
+/* Icon chip in a highlight-card head: fixed 24px square (flex-shrink: 0) so the
+   emoji can never squash or stretch when the title text is long. */
 .tnl-exp-card-head .tnl-exp-icon {
-  flex: 0 0 auto;
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   margin-bottom: 0;
   border-radius: 8px;
   font-size: 13px;
+  line-height: 1;
 }
 
+/* Title takes the remaining width next to the icon; min-width: 0 lets it wrap
+   inside the row instead of pushing the icon out of the card. */
 .tnl-exp-card-head .tnl-exp-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
+  line-height: 1.25;
 }
 
 /* Highlight cards: navy surface + gold accents.
