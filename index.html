@@ -127,6 +127,179 @@
 
     <!-- TAB 4: QR CODE -->
     <div id="qr" class="section active">
+      <!-- ================= EXPLORE SHOWCASE — EDIT FREELY =================
+           Everything in this block is plain HTML you can customise later:
+           • Text ....... edit any heading or paragraph text in place.
+           • Numbers ..... the 3 stat boxes below carry "✏️ EDIT" comments.
+           • Photos ...... drop an image with class "tnl-exp-photo" (src="assets/images/your-photo.jpg")
+                           inside any section and it renders full-width + rounded.
+           • Blocks ...... each numbered block can be moved, duplicated or deleted independently.
+           ================================================================== -->
+      <div class="tnl-exp">
+
+        <!-- 1) HERO SHOWCASE CARD -->
+        <section class="tnl-exp-hero" aria-labelledby="tnl-exp-hero-title">
+          <p class="tnl-exp-eyebrow">✨ The Biggest Salon in Badlapur ✨</p>
+          <h2 class="tnl-exp-hero-title" id="tnl-exp-hero-title">THE NEXT LOOK</h2>
+          <p class="tnl-exp-hero-sub">Professional Family Salon in Badlapur (E) — hair, beauty, spa, make-up and nail arts for the whole family.</p>
+          <!-- 🖼️ PHOTO SLOT: uncomment and point at your own image to show a hero photo
+               <img class="tnl-exp-photo" src="assets/images/salon-hero.jpg" alt="The Next Look salon interior" /> -->
+          <div class="tnl-exp-hero-actions">
+            <button type="button" class="tnl-exp-btn tnl-exp-btn--primary"
+                    onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">📅 Book Slot</button>
+            <button type="button" class="tnl-exp-btn tnl-exp-btn--ghost"
+                    onclick="switchTab('menu', document.querySelectorAll('.tab-btn')[0])">📋 View Full Menu</button>
+          </div>
+        </section>
+
+        <!-- 2) ABOUT & KEY HIGHLIGHTS -->
+        <section class="tnl-exp-section" aria-labelledby="tnl-exp-about-title">
+          <h3 class="tnl-exp-title" id="tnl-exp-about-title">About &amp; Key Highlights</h3>
+          <p class="tnl-exp-text">A professional family salon at Raut Chowk, Badlapur (E). Pick your services, choose a slot and your booking is confirmed with us on WhatsApp.</p>
+          <div class="tnl-exp-grid">
+            <article class="tnl-exp-card">
+              <span class="tnl-exp-icon" aria-hidden="true">💈</span>
+              <h4 class="tnl-exp-card-title">Experienced Professionals</h4>
+              <p class="tnl-exp-card-text">Skilled stylists and beauticians for men, women and kids.</p>
+            </article>
+            <article class="tnl-exp-card">
+              <span class="tnl-exp-icon" aria-hidden="true">💬</span>
+              <h4 class="tnl-exp-card-title">Free Consultation</h4>
+              <p class="tnl-exp-card-text">Not sure what suits you? Ask us before you book.</p>
+            </article>
+            <article class="tnl-exp-card">
+              <span class="tnl-exp-icon" aria-hidden="true">💎</span>
+              <h4 class="tnl-exp-card-title">Premium Salon Products</h4>
+              <p class="tnl-exp-card-text">Professional-grade products for every single service.</p>
+            </article>
+            <article class="tnl-exp-card">
+              <span class="tnl-exp-icon" aria-hidden="true">✨</span>
+              <h4 class="tnl-exp-card-title">Modern &amp; Hygienic Interior</h4>
+              <p class="tnl-exp-card-text">A clean, comfortable space the whole family enjoys.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3) TRENDING SERVICES — edit titles/descriptions, or duplicate a card to add more -->
+        <section class="tnl-exp-section" aria-labelledby="tnl-exp-services-title">
+          <h3 class="tnl-exp-title" id="tnl-exp-services-title">Trending Services</h3>
+          <p class="tnl-exp-text">Placeholder one-liners — replace them with your real service details and prices.</p>
+          <div class="tnl-exp-grid">
+            <article class="tnl-exp-card tnl-exp-card--service">
+              <span class="tnl-exp-badge" aria-hidden="true">✂️</span>
+              <h4 class="tnl-exp-card-title">Hair Cut &amp; Styling</h4>
+              <p class="tnl-exp-card-text">Cut, shape and finish for men, women and kids.</p>
+              <button type="button" class="tnl-exp-book"
+                      onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">Book →</button>
+            </article>
+            <article class="tnl-exp-card tnl-exp-card--service">
+              <span class="tnl-exp-badge" aria-hidden="true">🧖</span>
+              <h4 class="tnl-exp-card-title">Facial &amp; Clean-Up</h4>
+              <p class="tnl-exp-card-text">Fruit facial and D-Tan clean-up for an instant glow.</p>
+              <button type="button" class="tnl-exp-book"
+                      onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">Book →</button>
+            </article>
+            <article class="tnl-exp-card tnl-exp-card--service">
+              <span class="tnl-exp-badge" aria-hidden="true">💧</span>
+              <h4 class="tnl-exp-card-title">Hair Spa &amp; Keratin</h4>
+              <p class="tnl-exp-card-text">Deep nourishment and frizz-free smoothing.</p>
+              <button type="button" class="tnl-exp-book"
+                      onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">Book →</button>
+            </article>
+            <article class="tnl-exp-card tnl-exp-card--service">
+              <span class="tnl-exp-badge" aria-hidden="true">🎨</span>
+              <h4 class="tnl-exp-card-title">Hair Colour &amp; Highlights</h4>
+              <p class="tnl-exp-card-text">Global colour, highlights and touch-ups.</p>
+              <button type="button" class="tnl-exp-book"
+                      onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">Book →</button>
+            </article>
+            <article class="tnl-exp-card tnl-exp-card--service">
+              <span class="tnl-exp-badge" aria-hidden="true">💅</span>
+              <h4 class="tnl-exp-card-title">Manicure &amp; Pedicure</h4>
+              <p class="tnl-exp-card-text">Express combo for complete hand and feet care.</p>
+              <button type="button" class="tnl-exp-book"
+                      onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">Book →</button>
+            </article>
+            <article class="tnl-exp-card tnl-exp-card--service">
+              <span class="tnl-exp-badge" aria-hidden="true">👰</span>
+              <h4 class="tnl-exp-card-title">Bridal &amp; Party Make-up</h4>
+              <p class="tnl-exp-card-text">Camera-ready make-up for your big day.</p>
+              <button type="button" class="tnl-exp-book"
+                      onclick="switchTab('booking', document.querySelectorAll('.tab-btn')[1])">Book →</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4) BRAND TRUST & STATS — the three numbers below are editable placeholders -->
+        <section class="tnl-exp-section" aria-labelledby="tnl-exp-stats-title">
+          <h3 class="tnl-exp-title" id="tnl-exp-stats-title">Why Families Choose Us</h3>
+          <p class="tnl-exp-text">Update these three numbers with your exact figures before going live.</p>
+          <div class="tnl-exp-stats">
+            <div class="tnl-exp-stat">
+              <!-- ✏️ EDIT: replace "5+" with your years of experience -->
+              <strong class="tnl-exp-stat-value">5+</strong>
+              <span class="tnl-exp-stat-label">Years Experience</span>
+            </div>
+            <div class="tnl-exp-stat">
+              <!-- ✏️ EDIT: replace "4.9★" with your real Google rating -->
+              <strong class="tnl-exp-stat-value">4.9★</strong>
+              <span class="tnl-exp-stat-label">Customer Rating</span>
+            </div>
+            <div class="tnl-exp-stat">
+              <!-- ✏️ EDIT: replace "100%" with your own claim -->
+              <strong class="tnl-exp-stat-value">100%</strong>
+              <span class="tnl-exp-stat-label">Hygienic Setup</span>
+            </div>
+          </div>
+          <div class="tnl-exp-pills">
+            <span class="tnl-exp-pill">💎 Premium Products</span>
+            <span class="tnl-exp-pill">🏆 Expert Team</span>
+            <span class="tnl-exp-pill">🎯 Customized Services</span>
+            <span class="tnl-exp-pill">🕯️ Relaxing Ambiance</span>
+          </div>
+        </section>
+
+        <!-- 5) TRUSTED BRANDS — confirm these are the brands you actually use, then edit freely -->
+        <section class="tnl-exp-section" aria-labelledby="tnl-exp-brands-title">
+          <h3 class="tnl-exp-title" id="tnl-exp-brands-title">Brands We Use</h3>
+          <p class="tnl-exp-text">Editable badges — swap in the product brands your salon actually stocks.</p>
+          <div class="tnl-exp-brands">
+            <span class="tnl-exp-brand">L'Oréal Professionnel</span>
+            <span class="tnl-exp-brand">Schwarzkopf</span>
+            <span class="tnl-exp-brand">O3+</span>
+            <span class="tnl-exp-brand">Lotus Professional</span>
+          </div>
+        </section>
+
+        <!-- 6) VISIT OUR SALON -->
+        <section class="tnl-exp-section" aria-labelledby="tnl-exp-visit-title">
+          <h3 class="tnl-exp-title" id="tnl-exp-visit-title">Visit Our Salon</h3>
+          <div class="tnl-exp-info">
+            <p class="tnl-exp-info-row">
+              <span aria-hidden="true">📍</span>
+              <span>Shop No. 06, Nav Rushikesh Apt., Raut Chowk, Near More Mangal Karyalay, Badlapur (E)</span>
+            </p>
+            <p class="tnl-exp-info-row">
+              <span aria-hidden="true">🕘</span>
+              <span>Appointment slots: 10:30 AM – 08:00 PM</span>
+            </p>
+            <p class="tnl-exp-info-row">
+              <span aria-hidden="true">📞</span>
+              <span>8451 0030 22</span>
+            </p>
+          </div>
+          <div class="tnl-exp-actions">
+            <a class="tnl-exp-action" href="tel:+918451003022">📞 Call Now</a>
+            <a class="tnl-exp-action tnl-exp-action--wa" href="https://wa.me/918451003022"
+               target="_blank" rel="noopener">💬 WhatsApp Us</a>
+            <a class="tnl-exp-action" href="https://www.google.com/maps/search/?api=1&amp;query=THE%20NEXT%20LOOK%20Professional%20Family%20Salon%2C%20Raut%20Chowk%2C%20Badlapur%20East"
+               target="_blank" rel="noopener">🗺 Google Maps</a>
+          </div>
+        </section>
+
+      </div>
+      <!-- ================= /EXPLORE SHOWCASE ================= -->
+
       <div class="tnl-footer">
         <p class="tnl-footer-copy">© 2026 THE NEXT LOOK. All rights reserved.</p>
         <nav class="tnl-footer-links" aria-label="The Next Look information">

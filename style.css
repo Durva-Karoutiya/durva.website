@@ -1188,3 +1188,345 @@ body.tnl-info {
   background: #1ebe5b;
   color: #ffffff;
 }
+
+/* ==== Explore showcase (#qr, above .tnl-footer) ====
+   New, namespaced .tnl-exp-* classes only. No existing selector is altered. ==== */
+.tnl-exp {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* 1) Hero showcase */
+.tnl-exp-hero {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #111827 100%);
+  border: 1px solid #eab308;
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  color: #f9fafb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tnl-exp-eyebrow {
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #eab308;
+}
+
+.tnl-exp-hero-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: #fde047;
+}
+
+.tnl-exp-hero-sub {
+  margin: 0 auto 14px;
+  max-width: 420px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #d1d5db;
+}
+
+/* Optional hero/photo slot — becomes active as soon as an <img class="tnl-exp-photo"> is added */
+.tnl-exp-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(234, 179, 8, 0.5);
+}
+
+.tnl-exp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tnl-exp-btn {
+  flex: 1 1 140px;
+  max-width: 210px;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid #eab308;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tnl-exp-btn--primary {
+  background: #eab308;
+  color: #111827;
+}
+
+.tnl-exp-btn--primary:hover {
+  background: #fde047;
+  box-shadow: 0 6px 14px rgba(234, 179, 8, 0.3);
+}
+
+.tnl-exp-btn--ghost {
+  background: transparent;
+  color: #fde047;
+}
+
+.tnl-exp-btn--ghost:hover {
+  background: rgba(234, 179, 8, 0.18);
+}
+
+.tnl-exp-btn:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+/* Section shells reuse the site's white-card look */
+.tnl-exp-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tnl-exp-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: #111827;
+}
+
+.tnl-exp-text {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #6b7280;
+}
+
+/* 2) + 3) Card grids */
+.tnl-exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tnl-exp-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tnl-exp-card:hover {
+  border-color: #eab308;
+  box-shadow: 0 6px 14px rgba(234, 179, 8, 0.16);
+}
+
+/* Service cards carry a permanent gold-tinted border so they read as bookable */
+.tnl-exp-card--service {
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.tnl-exp-icon,
+.tnl-exp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(234, 179, 8, 0.5);
+  font-size: 15px;
+}
+
+.tnl-exp-card-title {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: #111827;
+}
+
+.tnl-exp-card-text {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #6b7280;
+}
+
+.tnl-exp-book {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid #111827;
+  border-radius: 9999px;
+  background: #111827;
+  color: #fde047;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.tnl-exp-book:hover {
+  background: #eab308;
+  border-color: #eab308;
+  color: #111827;
+}
+
+.tnl-exp-book:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 2px;
+}
+
+/* 4) Stats strip (3 editable numbers) */
+.tnl-exp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tnl-exp-stat {
+  background: #111827;
+  border: 1px solid #eab308;
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+}
+
+.tnl-exp-stat-value {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+  color: #fde047;
+}
+
+.tnl-exp-stat-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.3;
+  color: #d1d5db;
+}
+
+/* 4) Value pills */
+.tnl-exp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tnl-exp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: #fef9e7;
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+/* 5) Brand badges */
+.tnl-exp-brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tnl-exp-brand {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #111827;
+  border: 1px solid rgba(234, 179, 8, 0.6);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fde047;
+}
+
+/* 6) Visit card */
+.tnl-exp-info {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tnl-exp-info-row {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #374151;
+}
+
+.tnl-exp-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tnl-exp-action {
+  display: block;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: #111827;
+  border: 1.5px solid #eab308;
+  color: #fde047;
+  text-align: center;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tnl-exp-action:hover,
+.tnl-exp-action:focus-visible {
+  background: #eab308;
+  color: #111827;
+}
+
+.tnl-exp-action--wa {
+  background: #25D366;
+  border-color: #25D366;
+  color: #ffffff;
+}
+
+.tnl-exp-action--wa:hover,
+.tnl-exp-action--wa:focus-visible {
+  background: #1ebe5b;
+  border-color: #1ebe5b;
+  color: #ffffff;
+}
+
+/* Responsive: stack the quick actions first, then the card grids on very small screens */
+@media (max-width: 460px) {
+  .tnl-exp-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .tnl-exp-hero-title {
+    font-size: 20px;
+  }
+
+  .tnl-exp-stat-value {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tnl-exp-grid {
+    grid-template-columns: 1fr;
+  }
+}
