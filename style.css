@@ -1327,11 +1327,13 @@ body.tnl-info {
   gap: 10px;
 }
 
+/* Cards share one frame — navy surface + gold accents — used by both the
+   About & Key Highlights grid and the Trending Services grid. */
 .tnl-exp-card {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: #111827;
+  border: 1px solid rgba(234, 179, 8, 0.3);
   border-radius: 12px;
-  padding: 12px;
+  padding: 1px;
   text-align: left;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -1341,12 +1343,13 @@ body.tnl-info {
   box-shadow: 0 6px 14px rgba(234, 179, 8, 0.16);
 }
 
-/* Service cards carry a permanent gold-tinted border so they read as bookable */
+/* Trending Services cards now share the highlight-card frame; the modifier is
+   kept so service cards can still carry their own overrides if needed later. */
 .tnl-exp-card--service {
-  border-color: rgba(234, 179, 8, 0.35);
+  border-color: rgba(234, 179, 8, 0.3);
 }
 
-/* Photo inside a highlight card — fixed 16:9 frame, crop biased upward to protect faces */
+/* Photo inside a card — fixed 16:9 frame, crop biased upward to protect faces */
 .tnl-exp-card-photo {
   display: block;
   width: 100%;
@@ -1377,19 +1380,19 @@ body.tnl-info {
 .tnl-exp-card-title {
   margin: 0 0 4px;
   font-size: 12.5px;
-  color: #111827;
+  color: #fde047;
 }
 
 .tnl-exp-card-text {
   margin: 0;
   font-size: 11.5px;
   line-height: 1.45;
-  color: #6b7280;
+  color: #d1d5db;
+  padding: 0 8px 8px;
 }
 
-/* Highlight-card head: icon chip + title share a single row, vertically centred.
-   flex-wrap: nowrap keeps icon and title on one line at every card width; the
-   title is the only flexible child, so the head always lines up identically. */
+/* Card head: title row of every card. With a 1px card frame the photo sits
+   nearly flush, so the text rows carry their own 8px inset. */
 .tnl-exp-card-head {
   display: flex;
   align-items: center;
@@ -1397,6 +1400,7 @@ body.tnl-info {
   gap: 8px;
   min-width: 0;
   margin: 0 0 4px;
+  padding: 0 8px;
 }
 
 /* Icon chip in a highlight-card head: fixed 24px square (flex-shrink: 0) so the
@@ -1418,32 +1422,6 @@ body.tnl-info {
   min-width: 0;
   margin: 0;
   line-height: 1.25;
-}
-
-/* Highlight cards: navy surface + gold accents.
-   The :not() keeps .tnl-exp-card--service (Trending Services) on the light surface. */
-.tnl-exp-card:not(.tnl-exp-card--service) {
-  background: #111827;
-  border: 1px solid rgba(234, 179, 8, 0.3);
-  padding: 1px;
-}
-
-.tnl-exp-card:not(.tnl-exp-card--service):hover {
-  border-color: #eab308;
-}
-
-.tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-title {
-  color: #fde047;
-}
-
-/* With a 1px card frame the photo sits nearly flush, so the text rows carry their own inset */
-.tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-head {
-  padding: 0 8px;
-}
-
-.tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-text {
-  color: #d1d5db;
-  padding: 0 8px 8px;
 }
 
 .tnl-exp-book {
