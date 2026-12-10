@@ -173,17 +173,48 @@ input, textarea, select {
   background: #fff;
 }
 
+/* Primary action — pill button, centred under the form fields */
 .primary-btn {
-  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: 16px auto 0;
+  padding: 11px 28px;
   background: #111827;
   color: #fde047;
-  border: none;
-  padding: 12px;
-  border-radius: 8px;
+  border: 1px solid #111827;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
-  font-size: 15px;
-  margin-top: 14px;
+  line-height: 1.2;
   cursor: pointer;
+  box-shadow: 0 3px 10px rgba(17, 24, 39, 0.18);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+              box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.primary-btn:hover {
+  background: #eab308;
+  color: #111827;
+  border-color: #eab308;
+  box-shadow: 0 6px 16px rgba(234, 179, 8, 0.32);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  background: #ca8a04;
+  border-color: #ca8a04;
+  box-shadow: 0 2px 6px rgba(234, 179, 8, 0.28);
+  transform: translateY(0);
+}
+
+.primary-btn:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 2px;
 }
 
 .whatsapp-bg {
@@ -191,19 +222,73 @@ input, textarea, select {
   color: white;
 }
 
-.google-btn, .insta-btn {
-  display: block;
+/* Reviews CTAs — centred auto-width pills sharing the same shape and height */
+.google-btn,
+.insta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 10px auto 0;
+  padding: 11px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background-clip: padding-box;
+  color: #fff;
   text-align: center;
-  color: white;
   text-decoration: none;
-  padding: 12px;
-  border-radius: 8px;
+  font-size: 13px;
   font-weight: 700;
-  margin-top: 10px;
+  line-height: 1.2;
+  box-shadow: 0 3px 10px rgba(17, 24, 39, 0.18);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+              box-shadow 0.18s ease, transform 0.18s ease;
 }
 
-.google-btn { background: #2563eb; }
-.insta-btn { background: #e1306c; }
+.google-btn { background: #2563eb; border-color: #2563eb; }
+.insta-btn { background: #e1306c; border-color: #e1306c; }
+
+.google-btn:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+  transform: translateY(-1px);
+}
+
+.google-btn:active {
+  background: #1e40af;
+  border-color: #1e40af;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+  transform: translateY(0);
+}
+
+.google-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.insta-btn:hover {
+  background: #c13584;
+  border-color: #c13584;
+  box-shadow: 0 6px 16px rgba(225, 48, 108, 0.32);
+  transform: translateY(-1px);
+}
+
+.insta-btn:active {
+  background: #a92b6f;
+  border-color: #a92b6f;
+  box-shadow: 0 2px 6px rgba(225, 48, 108, 0.28);
+  transform: translateY(0);
+}
+
+.insta-btn:focus-visible {
+  outline: 2px solid #e1306c;
+  outline-offset: 2px;
+}
 
 /* Reviews & QR */
 .review-item {
