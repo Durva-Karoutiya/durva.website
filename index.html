@@ -14,17 +14,17 @@
     <p>Professional Family Salon • Hair | Beauty | Spa | Make-up | Nail Arts</p>
     <p class="addr">📍 Shop No. 06, Nav Rushikesh Apt., Raut Chowk, Near More Mangal Karyalay, Badlapur (E)</p>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('menu', this)">📋 Menu</button>
+      <button class="tab-btn" onclick="switchTab('menu', this)">📋 Menu</button>
       <button class="tab-btn" onclick="switchTab('booking', this)">📅 Book Slot</button>
       <button class="tab-btn" onclick="switchTab('reviews', this)">⭐ Reviews</button>
-      <button class="tab-btn" onclick="switchTab('qr', this)">📱 Explore</button>
+      <button class="tab-btn active" id="tab-explore" onclick="switchTab('qr', this)">📱 Explore</button>
     </div>
   </header>
 
   <div class="container">
 
     <!-- TAB 1: SIMPLE MENU (Just like the first demo) -->
-    <div id="menu" class="section active">
+    <div id="menu" class="section">
       <div id="menu-list"></div>
     </div>
 
@@ -126,7 +126,7 @@
     </div>
 
     <!-- TAB 4: QR CODE -->
-    <div id="qr" class="section">
+    <div id="qr" class="section active">
       <div class="tnl-footer">
         <p class="tnl-footer-copy">© 2026 THE NEXT LOOK. All rights reserved.</p>
         <nav class="tnl-footer-links" aria-label="The Next Look information">

@@ -182,6 +182,10 @@ renderMenu();
 renderReviews();
 setupPage();
 
+// Open the 📱 Explore tab on first load; switchTab() also hides #checkout-bar for non-menu tabs.
+const exploreTabBtn = document.getElementById("tab-explore");
+if (exploreTabBtn) switchTab("qr", exploreTabBtn);
+
 // ---- Bottom bar only: "Pay Now" pill dropdown ----
 function getSelectedPaymentMethod() {
   const btn = document.getElementById("pay-now-btn");
