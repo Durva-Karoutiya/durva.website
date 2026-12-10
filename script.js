@@ -168,10 +168,14 @@ function addReview() {
 function setupPage() {
   document.getElementById("google-review-link").href = GOOGLE_MAPS_REVIEW_URL;
   const currentUrl = window.location.href;
-  document.getElementById("live-url-text").innerText = currentUrl;
-  document.getElementById("qr-image").src =
-    "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
-    encodeURIComponent(currentUrl);
+  const liveUrlEl = document.getElementById("live-url-text");
+  if (liveUrlEl) liveUrlEl.innerText = currentUrl;
+  const qrImageEl = document.getElementById("qr-image");
+  if (qrImageEl) {
+    qrImageEl.src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
+      encodeURIComponent(currentUrl);
+  }
 }
 
 renderMenu();
