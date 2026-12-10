@@ -1402,6 +1402,25 @@ body.tnl-info {
   margin: 0;
 }
 
+/* Highlight cards: navy surface + gold accents.
+   The :not() keeps .tnl-exp-card--service (Trending Services) on the light surface. */
+.tnl-exp-card:not(.tnl-exp-card--service) {
+  background: #111827;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.tnl-exp-card:not(.tnl-exp-card--service):hover {
+  border-color: #eab308;
+}
+
+.tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-title {
+  color: #fde047;
+}
+
+.tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-text {
+  color: #d1d5db;
+}
+
 .tnl-exp-book {
   margin-top: 10px;
   padding: 6px 12px;
