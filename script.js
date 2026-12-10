@@ -111,11 +111,11 @@ function getBookingFieldValue(id) {
 function sendWhatsAppOrder() {
   // Single source of truth for the WhatsApp booking message:
   // appointment form fields + chosen services + total + payment status.
-  const name = getBookingFieldValue("appt-name") || getBookingFieldValue("cust-name");
+  const name = getBookingFieldValue("appt-name");
   const phone = getBookingFieldValue("appt-phone");
   const gender = getBookingFieldValue("appt-gender");
   const date = getBookingFieldValue("appt-date");
-  const time = getBookingFieldValue("appt-time") || getBookingFieldValue("cust-time");
+  const time = getBookingFieldValue("appt-time");
 
   if (!name || !phone || !gender || !date || !time) {
     return alert("Please fill Name, Contact, Gender, Preferred Date and Time.");
