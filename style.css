@@ -1452,12 +1452,12 @@ body.tnl-info {
 .tnl-exp-brand {
   padding: 8px 12px;
   border-radius: 10px;
-  background: #111827;
-  border: 1px solid rgba(234, 179, 8, 0.6);
+  background: #fef9e7;
+  border: 1px solid #eab308;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.3px;
-  color: #fde047;
+  color: #b45309;
 }
 
 /* 6) Visit card */
