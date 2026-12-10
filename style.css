@@ -1381,6 +1381,27 @@ body.tnl-info {
   color: #6b7280;
 }
 
+/* Highlight-card head: icon chip + title share one row, vertically centred */
+.tnl-exp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.tnl-exp-card-head .tnl-exp-icon {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.tnl-exp-card-head .tnl-exp-card-title {
+  margin: 0;
+}
+
 .tnl-exp-book {
   margin-top: 10px;
   padding: 6px 12px;
