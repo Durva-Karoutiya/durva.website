@@ -1298,6 +1298,7 @@ body.tnl-info {
 .tnl-exp-title {
   margin: 0 0 10px;
   padding: 9px 14px;
+  text-align: center;
   background: #111827;
   color: #fde047;
   border: 1px solid #eab308;
