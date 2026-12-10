@@ -1356,7 +1356,7 @@ body.tnl-info {
   object-position: center 30%;
   margin: 0 0 4px;
   border: 1px solid rgba(234, 179, 8, 0.45);
-  border-radius: 6px;
+  border-radius: 11px;
   background: #e5e7eb;
 }
 
@@ -1413,7 +1413,7 @@ body.tnl-info {
 .tnl-exp-card:not(.tnl-exp-card--service) {
   background: #111827;
   border: 1px solid rgba(234, 179, 8, 0.3);
-  padding: 6px;
+  padding: 1px;
 }
 
 .tnl-exp-card:not(.tnl-exp-card--service):hover {
@@ -1424,8 +1424,14 @@ body.tnl-info {
   color: #fde047;
 }
 
+/* With a 1px card frame the photo sits nearly flush, so the text rows carry their own inset */
+.tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-head {
+  padding: 0 8px;
+}
+
 .tnl-exp-card:not(.tnl-exp-card--service) .tnl-exp-card-text {
   color: #d1d5db;
+  padding: 0 8px 8px;
 }
 
 .tnl-exp-book {
